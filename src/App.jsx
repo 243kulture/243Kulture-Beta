@@ -19,6 +19,27 @@ import {
   applyThemeToDocument, persistThemeLocal, readStoredTheme,
 } from "./lib/theme.js";
 import {
+  applyProfilePrefsToDevice,
+  markWhatsNewSeen,
+  readLocalWhatsNewSeen,
+  settingsFromProfile,
+  syncUserSettingsPatch,
+} from "./lib/userPreferences.js";
+import {
+  mapRealtimePost,
+  removeById,
+  subscribeCommunityRealtime,
+  upsertById,
+} from "./lib/realtimeSync.js";
+import {
+  detectClientPlatform,
+  filterPendingWhatsNew,
+  latestCatalogVersion,
+  loadWhatsNewCatalog,
+  WHATS_NEW_CATALOG_VERSION,
+} from "./lib/whatsNew.js";
+import { uploadProfileAvatar } from "./lib/avatarUpload.js";
+import {
   attachPushActionListener,
   canShowPushSoftCta,
   disablePushDeviceToken,
@@ -765,6 +786,12 @@ export default function App() {
   const [pushFollowCta, setPushFollowCta] = useState(false);
   const [pushCtaTick, setPushCtaTick] = useState(0);
   const [appearance, setAppearance] = useState(() => readStoredTheme());
+  const [userSettings, setUserSettings] = useState(() => settingsFromProfile(null));
+  const [whatsNewItems, setWhatsNewItems] = useState([]);
+  const [whatsNewOpen, setWhatsNewOpen] = useState(false);
+  const [realtimeStatus, setRealtimeStatus] = useState("idle");
+  const [avatarUrl, setAvatarUrl] = useState(null);
+  const [avatarHint, setAvatarHint] = useState("");
   const [articleId, setArticleId] = useState("a1");
   const [heroIndex, setHeroIndex] = useState(0);
   const [user, setUser] = useState(null); // {provider} — maquette, pas de vraie auth OAuth
@@ -973,6 +1000,33 @@ export default function App() {
     const next = persistThemeLocal(mode);
     setAppearance(next);
     applyThemeToDocument(next);
+    setUserSettings((prev) => ({ ...prev, theme: next }));
+    if (isSupabaseConfigured && user?.id && !String(user.id).startsWith("demo-")) {
+      syncUserSettingsPatch({ supabase, userId: user.id, patch: { theme: next } });
+    }
+  };
+
+  const dismissWhatsNew = async () => {
+    const version = latestCatalogVersion() || WHATS_NEW_CATALOG_VERSION;
+    setWhatsNewOpen(false);
+    setWhatsNewItems([]);
+    await markWhatsNewSeen({
+      supabase: isSupabaseConfigured ? supabase : null,
+      userId: user?.id,
+      version,
+    });
+  };
+
+  const onAvatarFile = async (file) => {
+    if (!file || !user?.id) return;
+    setAvatarHint("");
+    const res = await uploadProfileAvatar({ supabase, userId: user.id, file });
+    if (res.ok && res.avatarUrl) {
+      setAvatarUrl(res.avatarUrl);
+      setAvatarHint(res.persisted ? (t.avatar_saved || "Photo enregistrée.") : (t.avatar_pending_sql || "Photo uploadée — colonne serveur à activer (GO migration)."));
+    } else {
+      setAvatarHint(res.reason || (t.avatar_failed || "Upload impossible pour le moment."));
+    }
   };
 
   useEffect(() => {
@@ -1322,6 +1376,32 @@ export default function App() {
         }
         if (profile.onboarding_interests) setOnboardingInterests(profile.onboarding_interests);
         if (profile.onboarding_country) setOnboardingCountry(profile.onboarding_country);
+        const syncedPrefs = await applyProfilePrefsToDevice(profile, {
+          setAppearance,
+          applyTheme: applyThemeToDocument,
+          setLang,
+        });
+        setUserSettings(syncedPrefs);
+        if (profile.avatar_url) setAvatarUrl(profile.avatar_url);
+        try {
+          const catalog = await loadWhatsNewCatalog(supabase);
+          const seen = profile.whats_new_seen_version || readLocalWhatsNewSeen() || "";
+          const platform = detectClientPlatform({
+            userAgent: typeof navigator !== "undefined" ? navigator.userAgent : "",
+          });
+          const pending = filterPendingWhatsNew({
+            catalog,
+            seenVersion: seen,
+            platform,
+            isBeta: true,
+            isCreator: profile.creator_status === "creator",
+            lang: profile.language === "en" ? "en" : "fr",
+          });
+          if (pending.length && profile.onboarding_completed) {
+            setWhatsNewItems(pending);
+            setWhatsNewOpen(true);
+          }
+        } catch { /* ignore */ }
         let cguOk = await loadCguStatus(user.id);
         // Pending Google OAuth CGU accept (checkbox was required pre-redirect)
         if (!cguOk) {
@@ -1451,6 +1531,104 @@ export default function App() {
         authorIcon: st.profiles?.avatar_icon || "🎶",
       })));
     })();
+  }, [user?.id]);
+
+  // ---------- Realtime community sync (graceful if publication not enabled live) ----------
+  useEffect(() => {
+    if (!isSupabaseConfigured || !user?.id || String(user.id).startsWith("demo-")) return undefined;
+    const unsub = subscribeCommunityRealtime(supabase, {
+      userId: user.id,
+      handlers: {
+        onStatus: (status) => setRealtimeStatus(String(status || "idle").toLowerCase()),
+        onPosts: (payload) => {
+          const event = payload?.eventType;
+          if (event === "DELETE") {
+            const id = payload?.old?.id;
+            if (id) setPosts((prev) => removeById(prev, id));
+            return;
+          }
+          const mapped = mapRealtimePost(payload?.new, { currentUserId: user.id });
+          if (mapped) setPosts((prev) => upsertById(prev, mapped));
+        },
+        onComments: (payload) => {
+          const row = payload?.new || payload?.old;
+          const postId = row?.post_id;
+          if (!postId) return;
+          if (payload?.eventType === "DELETE") {
+            setCommentsByPost((prev) => ({
+              ...prev,
+              [postId]: (prev[postId] || []).filter((c) => c.id !== row.id),
+            }));
+            return;
+          }
+          if (!payload?.new) return;
+          setCommentsByPost((prev) => {
+            const list = prev[postId] || [];
+            if (list.some((c) => c.id === payload.new.id)) return prev;
+            return {
+              ...prev,
+              [postId]: [...list, {
+                id: payload.new.id,
+                user_id: payload.new.user_id,
+                text: payload.new.text,
+                parent_id: payload.new.parent_id,
+                created_at: payload.new.created_at,
+              }],
+            };
+          });
+        },
+        onReactions: (payload) => {
+          const row = payload?.new || payload?.old;
+          if (!row?.post_id) return;
+          setPostReactions((prev) => {
+            const next = { ...prev };
+            if (payload?.eventType === "DELETE") {
+              if (row.user_id === user.id) delete next[row.post_id];
+              return next;
+            }
+            if (row.user_id === user.id) next[row.post_id] = row.emoji;
+            return next;
+          });
+        },
+        onReposts: (payload) => {
+          const row = payload?.new || payload?.old;
+          if (!row?.post_id || row.user_id !== user.id) return;
+          setRepostedPostIds((prev) => {
+            const set = new Set(prev);
+            if (payload?.eventType === "DELETE") set.delete(row.post_id);
+            else set.add(row.post_id);
+            return [...set];
+          });
+        },
+        onFollows: () => {
+          try { loadSocialGraph(); } catch { /* defined later in render cycle */ }
+        },
+        onMessages: () => {
+          /* inbox refresh is already event-driven via openConversations; bump notif list */
+        },
+        onNotifications: (payload) => {
+          if (payload?.eventType === "INSERT" && payload.new) {
+            setSocialNotifications((prev) => upsertById(prev, {
+              id: payload.new.id,
+              type: payload.new.type,
+              text: payload.new.text,
+              read_at: payload.new.read_at,
+              created_at: payload.new.created_at,
+              actor_id: payload.new.actor_id,
+            }));
+          }
+        },
+        onProfiles: (payload) => {
+          const row = payload?.new;
+          if (!row) return;
+          if (typeof row.xp === "number") setXp(row.xp);
+          if (typeof row.streak_days === "number") setStreakDays(row.streak_days);
+          if (row.avatar_url) setAvatarUrl(row.avatar_url);
+          if (row.user_settings) setUserSettings(settingsFromProfile(row));
+        },
+      },
+    });
+    return unsub;
   }, [user?.id]);
 
   // ---------- Streak : bump serveur (RPC) puis lecture de secours ----------
@@ -3013,6 +3191,17 @@ export default function App() {
         .xp-bar-track { height:6px; border-radius:6px; background:var(--track-fill); overflow:hidden; }
         .xp-bar-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--red)); border-radius:6px; transition:width 0.4s ease; }
         .xp-bar-label { font-size:9.5px; color:var(--muted); margin-top:6px; text-align:right; }
+        .whats-new-overlay { position:absolute; inset:0; z-index:80; background:rgba(0,0,0,.55); display:flex; align-items:flex-end; justify-content:center; padding:16px; }
+        .whats-new-sheet { width:100%; max-width:420px; max-height:78%; overflow:auto; background:var(--surface); border:1px solid var(--glass-border); border-radius:18px 18px 14px 14px; padding:18px 16px 14px; box-shadow:0 -8px 40px rgba(0,0,0,.35); }
+        .whats-new-title { font-family:var(--font-title); font-size:18px; font-weight:800; color:var(--heading); margin-bottom:4px; }
+        .whats-new-sub { font-size:12px; color:var(--muted); margin-bottom:14px; }
+        .whats-new-item { padding:10px 0; border-top:1px solid var(--hairline); }
+        .whats-new-item h4 { margin:0 0 4px; font-size:13.5px; font-family:var(--font-title); color:var(--heading); }
+        .whats-new-item p { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
+        .whats-new-platform { font-size:10px; letter-spacing:.04em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+        .avatar-upload-row { display:flex; align-items:center; gap:10px; margin:8px 0 14px; }
+        .avatar-preview { width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid rgba(233,185,67,.55); background:var(--glass); }
+        .realtime-pill { font-size:10px; color:var(--muted); margin-left:8px; }
         .xp-toast { position:absolute; top:70px; left:50%; transform:translateX(-50%); background:var(--gold); color:#1a1200; font-weight:800; font-size:12.5px;
           padding:8px 18px; border-radius:20px; z-index:80; box-shadow:0 8px 20px rgba(0,0,0,0.4); animation:xpPop 1.8s ease forwards; pointer-events:none; }
         @keyframes xpPop { 0%{opacity:0; transform:translate(-50%,8px);} 15%{opacity:1; transform:translate(-50%,0);} 80%{opacity:1;} 100%{opacity:0; transform:translate(-50%,-8px);} }
@@ -3759,6 +3948,30 @@ export default function App() {
       <div className="k-app">
       <div className="phone">
         {xpToast && <div className="xp-toast">✨ +{xpToast.amount} {t.xp_pts}</div>}
+
+        {whatsNewOpen && whatsNewItems.length > 0 && (
+          <div className="whats-new-overlay" role="dialog" aria-modal="true" aria-label="Nouveautés">
+            <div className="whats-new-sheet">
+              <div className="whats-new-title">{t.whats_new_title || "Nouveautés 243Kulture"}</div>
+              <div className="whats-new-sub">
+                {t.whats_new_sub || "Depuis ta dernière visite — ton compte et ton historique sont intacts."}
+                {realtimeStatus && realtimeStatus !== "idle" ? (
+                  <span className="realtime-pill"> · sync {realtimeStatus}</span>
+                ) : null}
+              </div>
+              {whatsNewItems.map((item) => (
+                <div className="whats-new-item" key={item.id}>
+                  <div className="whats-new-platform">{item.platform === "all" ? "web · android · ios" : item.platform}</div>
+                  <h4>{item.title}</h4>
+                  <p>{item.body}</p>
+                </div>
+              ))}
+              <button type="button" className="btn-primary" style={{ width: "100%", marginTop: 12 }} onClick={dismissWhatsNew}>
+                {t.whats_new_cta || "Compris"}
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* GATE 1 — Language picker (mandatory, original app logo) */}
         {screen === "languagePicker" && (
@@ -4661,6 +4874,31 @@ export default function App() {
                 <div><div className="card-title">{t.notif_see}</div><div className="card-sub">{t.notif_see_sub}</div></div>
               </div>
 
+              <div className="section-label">{t.sec_avatar || "Photo de profil"}</div>
+              <div className="avatar-upload-row">
+                {avatarUrl ? (
+                  <img className="avatar-preview" src={avatarUrl} alt="" />
+                ) : (
+                  <div className="avatar-preview" aria-hidden>🎶</div>
+                )}
+                <label className="btn-secondary" style={{ cursor: "pointer", margin: 0 }}>
+                  {t.avatar_change || "Changer la photo"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      e.target.value = "";
+                      if (f) onAvatarFile(f);
+                    }}
+                  />
+                </label>
+              </div>
+              {avatarHint ? <div className="note" style={{ marginBottom: 12 }}>{avatarHint}</div> : (
+                <div className="note" style={{ marginBottom: 12 }}>{t.avatar_note || "Stockée sur le serveur (bucket avatars) dès que la migration est appliquée."}</div>
+              )}
+
               <div className="section-label">{t.sec_appearance}</div>
               <div className="appearance-row" role="group" aria-label={t.sec_appearance}>
                 {[
@@ -4680,7 +4918,10 @@ export default function App() {
                   </div>
                 ))}
               </div>
-              <div className="note" style={{ marginBottom: 16 }}>{t.appearance_note}</div>
+              <div className="note" style={{ marginBottom: 16 }}>
+                {t.appearance_note}
+                {userSettings?.theme ? ` · sync: ${userSettings.theme}` : ""}
+              </div>
 
               <div className="section-label">{t.sec_lang}</div>
               <div className="lang-row" style={{ marginBottom: 8, flexWrap: "wrap", gap: 8 }}>
