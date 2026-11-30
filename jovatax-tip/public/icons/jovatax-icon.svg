@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Jovatax">
+  <rect width="512" height="512" rx="96" fill="#14161F"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="220" font-weight="700" fill="#F4F5F7">J</text>
+  <rect x="96" y="360" width="320" height="28" rx="8" fill="#6E7480"/>
+</svg>
