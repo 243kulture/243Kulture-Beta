@@ -116,6 +116,33 @@ describe("admin Pro test — migration SQL", () => {
   });
 });
 
+describe("L0 A3.a — mock client ≠ preuve PG (FORBIDDEN mapping)", () => {
+  beforeEach(() => {
+    vi.resetModules();
+  });
+
+  it("mock rpc forbidden → reason FORBIDDEN (ne valide PAS la sécu Postgres)", async () => {
+    const rpc = vi.fn(async (name, args) => {
+      expect(name).toBe("jovatax_admin_grant_plan");
+      expect(args.p_target_user_id).toBe("u-non-admin-target");
+      return { data: null, error: { message: "forbidden" } };
+    });
+    vi.doMock("../lib/supabase.js", () => ({
+      isSupabaseConfigured: () => true,
+      getSupabase: () => ({ rpc }),
+    }));
+    const { grantBetaTestPlan } = await import("./adminPlanGrant.js");
+    const denied = await grantBetaTestPlan({
+      targetUserId: "u-non-admin-target",
+      plan: "pro_plus",
+      reason: "l0-a3a-mock",
+    });
+    expect(denied.ok).toBe(false);
+    expect(denied.reason).toBe("FORBIDDEN");
+    expect(rpc).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("admin Pro test — client RPC wrappers (mock)", () => {
   beforeEach(() => {
     vi.resetModules();
