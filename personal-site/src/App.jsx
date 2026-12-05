@@ -1,58 +1,37 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import { ConsultingServicesFull, PricingTeaser } from './PricingSections'
+import { LOCALES } from './pricingData'
 
-const NAV = [
-  { id: 'accueil', label: 'Accueil', href: '#accueil' },
-  { id: 'a-propos', label: 'À propos', href: '#positionnement' },
-  { id: 'activites', label: 'Mes activités', href: '#domaines' },
-  { id: 'projets', label: 'Mes projets', href: '#projets' },
-  { id: 'consulting', label: 'Consulting & Services', href: '#tarifs' },
-  { id: 'actualites', label: 'Actualités', href: '#actualites' },
-  { id: 'contact', label: 'Contact', href: '#invitation' },
-]
-
-const PRICING_TIERS = [
-  {
-    id: 'diagnostic',
-    num: '01',
-    name: 'Diagnostic',
-    cadence: 'Mission courte',
-    price: 'Sur devis',
-    note: 'Montant [À FOURNIR] — confirmation Jordy',
-    deliverables: [
-      'Cadrage de la situation (finance, projet ou activité)',
-      'Analyse ciblée et priorisation des enjeux',
-      'Recommandations écrites et prochaines étapes',
-    ],
-  },
-  {
-    id: 'accompagnement',
-    num: '02',
-    name: 'Accompagnement',
-    cadence: 'Engagement défini',
-    price: 'Sur devis',
-    note: 'Fourchette indicative [À FOURNIR]',
-    featured: true,
-    deliverables: [
-      'Pilotage opérationnel et points de suivi réguliers',
-      'Structuration budgets, trésorerie ou plan d’action',
-      'Coordination des parties prenantes et livrables',
-    ],
-  },
-  {
-    id: 'partenariat',
-    num: '03',
-    name: 'Partenariat',
-    cadence: 'Relation continue',
-    price: 'Sur devis',
-    note: 'Retainer / forfait [À FOURNIR]',
-    deliverables: [
-      'Disponibilité récurrente et priorisation partagée',
-      'Accompagnement entrepreneurial & développement commercial',
-      'Suivi stratégique sur la durée (revue périodique)',
-    ],
-  },
-]
+const NAV_BY_LOCALE = {
+  fr: [
+    { id: 'accueil', label: 'Accueil', href: '#accueil' },
+    { id: 'a-propos', label: 'À propos', href: '#positionnement' },
+    { id: 'activites', label: 'Mes activités', href: '#domaines' },
+    { id: 'projets', label: 'Mes projets', href: '#projets' },
+    { id: 'consulting', label: 'Consulting & Services', href: '#consulting-services' },
+    { id: 'actualites', label: 'Actualités', href: '#actualites' },
+    { id: 'contact', label: 'Contact', href: '#invitation' },
+  ],
+  en: [
+    { id: 'accueil', label: 'Home', href: '#accueil' },
+    { id: 'a-propos', label: 'About', href: '#positionnement' },
+    { id: 'activites', label: 'Activities', href: '#domaines' },
+    { id: 'projets', label: 'Projects', href: '#projets' },
+    { id: 'consulting', label: 'Consulting & Services', href: '#consulting-services' },
+    { id: 'actualites', label: 'News', href: '#actualites' },
+    { id: 'contact', label: 'Contact', href: '#invitation' },
+  ],
+  nl: [
+    { id: 'accueil', label: 'Home', href: '#accueil' },
+    { id: 'a-propos', label: 'Over', href: '#positionnement' },
+    { id: 'activites', label: 'Activiteiten', href: '#domaines' },
+    { id: 'projets', label: 'Projecten', href: '#projets' },
+    { id: 'consulting', label: 'Consulting & Services', href: '#consulting-services' },
+    { id: 'actualites', label: 'Nieuws', href: '#actualites' },
+    { id: 'contact', label: 'Contact', href: '#invitation' },
+  ],
+}
 
 const DOMAINS = [
   {
@@ -133,7 +112,7 @@ function useReveal() {
           observer.disconnect()
         }
       },
-      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
     )
 
     observer.observe(node)
@@ -157,11 +136,17 @@ export default function App() {
   const [heroReady, setHeroReady] = useState(false)
   const [parallax, setParallax] = useState(0)
   const [scrolled, setScrolled] = useState(false)
+  const [locale, setLocale] = useState('fr')
+  const NAV = NAV_BY_LOCALE[locale] || NAV_BY_LOCALE.fr
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setHeroReady(true))
     return () => cancelAnimationFrame(id)
   }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -211,16 +196,18 @@ export default function App() {
           </nav>
 
           <div className="header-actions">
-            <div className="lang-switch" aria-label="Langue">
-              <span className="lang-active" aria-current="true">
-                FR
-              </span>
-              <span className="lang-muted" title="Traduction à venir">
-                EN
-              </span>
-              <span className="lang-muted" title="Vertaling volgt">
-                NL
-              </span>
+            <div className="lang-switch" role="group" aria-label="Language">
+              {LOCALES.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  className={locale === code ? 'lang-active' : 'lang-muted'}
+                  aria-pressed={locale === code}
+                  onClick={() => setLocale(code)}
+                >
+                  {code.toUpperCase()}
+                </button>
+              ))}
             </div>
             <button
               type="button"
@@ -387,64 +374,8 @@ export default function App() {
           </div>
         </section>
 
-        <section id="tarifs" className="section section-pricing">
-          <div className="container">
-            <Reveal className="section-kicker">
-              <span className="kicker-line" />
-              <span>Consulting &amp; Services</span>
-            </Reveal>
-            <div className="pricing-intro">
-              <Reveal as="h2" className="section-title">
-                Grille tarifaire
-              </Reveal>
-              <Reveal>
-                <p className="pricing-lede">
-                  Trois formats d’intervention — du cadrage ponctuel au partenariat dans la
-                  durée. Les montants restent à confirmer&nbsp;; aucun prix inventé ici.
-                </p>
-              </Reveal>
-            </div>
-
-            <div className="pricing-grid" role="list">
-              {PRICING_TIERS.map((tier) => (
-                <Reveal
-                  as="article"
-                  key={tier.id}
-                  className={`pricing-tier ${tier.featured ? 'is-featured' : ''}`}
-                  role="listitem"
-                >
-                  <header className="pricing-tier-head">
-                    <span className="pricing-num">{tier.num}</span>
-                    <p className="pricing-cadence">{tier.cadence}</p>
-                    <h3>{tier.name}</h3>
-                    <p className="pricing-amount">{tier.price}</p>
-                    <p className="pricing-note">{tier.note}</p>
-                  </header>
-                  <ul className="pricing-deliverables">
-                    {tier.deliverables.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <a className="text-link" href="#invitation">
-                    Demander un devis
-                  </a>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal className="pricing-footnote">
-              <p>
-                La grille complète et les montants définitifs vivront sur{' '}
-                <strong>Consulting &amp; Services</strong>. Cette section Accueil en est le
-                teaser éditorial.
-              </p>
-              <p className="content-gap">
-                Tarifs EUR réels — [À FOURNIR par Jordy]. Positionnement premium&nbsp;: devis
-                sur mesure plutôt que grille figée publique, sauf validation contraire.
-              </p>
-            </Reveal>
-          </div>
-        </section>
+        <PricingTeaser locale={locale} Reveal={Reveal} />
+        <ConsultingServicesFull locale={locale} Reveal={Reveal} />
 
         <section id="actualites" className="section section-news">
           <div className="container">
@@ -518,8 +449,8 @@ export default function App() {
           <div className="footer-aside">
             <p>Langue : FR · EN · NL</p>
             <p className="footer-note">
-              Maquette pré-développement — contenu réel à valider. Aucun client, métrique ou
-              témoignage inventé.
+              Maquette pré-développement — grille tarifaire officielle 2026–2027 (HTVA). Aucun
+              client, métrique ou témoignage inventé.
             </p>
           </div>
         </div>
