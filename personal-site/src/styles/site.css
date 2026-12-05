@@ -69,6 +69,8 @@
 }
 
 .header-actions {
+  position: relative;
+  z-index: 50;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -99,6 +101,8 @@
 }
 
 .menu-toggle {
+  position: relative;
+  z-index: 50;
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid rgba(244, 247, 250, 0.28);
@@ -135,7 +139,7 @@
 .mobile-nav {
   position: fixed;
   inset: 0;
-  z-index: 35;
+  z-index: 30;
   background: var(--color-night);
   color: var(--color-paper);
   padding: 6.5rem 1.5rem 2rem;
