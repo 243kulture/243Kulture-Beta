@@ -209,10 +209,85 @@
   pointer-events: none;
 }
 
+.hero-geometry {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.geo {
+  position: absolute;
+  border: 1px solid rgba(244, 247, 250, 0.1);
+}
+
+.geo-a {
+  width: min(42vw, 28rem);
+  height: min(42vw, 28rem);
+  right: 8%;
+  top: 14%;
+  border-radius: 50%;
+  border-color: rgba(31, 111, 235, 0.35);
+}
+
+.geo-b {
+  width: min(58vw, 40rem);
+  height: min(34vw, 22rem);
+  right: -4%;
+  bottom: 12%;
+  transform: rotate(-8deg);
+}
+
+.geo-c {
+  width: 1px;
+  height: 42%;
+  left: 62%;
+  top: 18%;
+  background: linear-gradient(to bottom, transparent, rgba(244, 247, 250, 0.28), transparent);
+  border: 0;
+}
+
 .hero-content {
   position: relative;
   z-index: 1;
   max-width: 42rem;
+}
+
+.hero-scroll {
+  position: absolute;
+  right: max(1.25rem, calc((100vw - var(--container)) / 2));
+  bottom: 1.75rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 247, 250, 0.45);
+}
+
+.hero-scroll i {
+  display: block;
+  width: 1px;
+  height: 2.4rem;
+  background: rgba(244, 247, 250, 0.35);
+  transform-origin: top;
+  animation: scroll-line 2.2s var(--ease-out) infinite;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0.35);
+    opacity: 0.3;
+  }
+  45% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.3;
+  }
 }
 
 .hero-brand {
@@ -404,6 +479,29 @@
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--color-line);
+}
+
+.pricing-option-list li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 0.95rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.88rem;
+  color: rgba(19, 37, 54, 0.7);
+}
+
+.pricing-option-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95rem;
+  width: 0.35rem;
+  height: 1px;
+  background: var(--color-electric);
+}
+
+.page-hero + .section-pricing .htva-banner,
+.section-pricing > .container > .htva-banner:first-of-type {
+  margin-top: 0.25rem;
 }
 
 .pricing-tier .text-link {

@@ -27,15 +27,28 @@ const pUi = pricingUi[lang];
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-gradient"></div>
       <div class="hero-grain"></div>
+      <div class="hero-geometry">
+        <span class="geo geo-a"></span>
+        <span class="geo geo-b"></span>
+        <span class="geo geo-c"></span>
+      </div>
     </div>
     <div class="container hero-content">
       <p class="hero-brand">{copy.brand}</p>
-      <h1 class="hero-title">{copy.tagline}</h1>
+      <h1 class="hero-title">
+        {copy.taglineLines[0]}
+        <br />
+        {copy.taglineLines[1]}
+      </h1>
       <p class="hero-lede">{copy.heroLede}</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href={localizedPath(lang, 'contact')}>{copy.ctaDiscuss}</a>
         <a class="btn btn-ghost" href={localizedPath(lang, 'projects')}>{copy.ctaProjects}</a>
       </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <span>{copy.scrollHint}</span>
+      <i></i>
     </div>
   </section>
 

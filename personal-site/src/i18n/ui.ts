@@ -10,8 +10,10 @@ export const ui = {
   fr: {
     brand: 'Jordy Lassman',
     tagline: 'Entrepreneur · Consultant · Développeur de projets',
+    taglineLines: ['Entrepreneur · Consultant ·', 'Développeur de projets'],
     heroLede:
       'Accompagner la structuration, le financement et l’innovation — de l’idée à l’exécution.',
+    scrollHint: 'Défiler',
     ctaDiscuss: 'Discuter d’un projet',
     ctaProjects: 'Voir les projets',
     ctaServices: 'Consulting & Services',
@@ -80,8 +82,10 @@ export const ui = {
   en: {
     brand: 'Jordy Lassman',
     tagline: 'Entrepreneur · Consultant · Project developer',
+    taglineLines: ['Entrepreneur · Consultant ·', 'Project developer'],
     heroLede:
       'Supporting structure, financing and innovation — from idea to execution.',
+    scrollHint: 'Scroll',
     ctaDiscuss: 'Discuss a project',
     ctaProjects: 'View projects',
     ctaServices: 'Consulting & Services',
@@ -150,8 +154,10 @@ export const ui = {
   nl: {
     brand: 'Jordy Lassman',
     tagline: 'Entrepreneur · Consultant · Projectontwikkelaar',
+    taglineLines: ['Entrepreneur · Consultant ·', 'Projectontwikkelaar'],
     heroLede:
       'Structurering, financiering en innovatie begeleiden — van idee tot uitvoering.',
+    scrollHint: 'Scrollen',
     ctaDiscuss: 'Een project bespreken',
     ctaProjects: 'Projecten bekijken',
     ctaServices: 'Consulting & Services',
