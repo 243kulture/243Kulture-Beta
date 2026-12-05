@@ -181,6 +181,7 @@ import { markCollectionDirty, clearConfirmedDirtyIds } from "./data/dirtyIds.js"
 import {
   buildBiensClientsPrefsPatch,
   buildPendingAppointmentPrefsPatch,
+  persistBillingPreferences,
 } from "./data/prefsPatch.js";
 import { demoLoadSyncOpts, demoClearSyncOpts, confirmDemoClear } from "./data/demoSyncPolicy.js";
 import { uploadExpenseJustificatif, uploadDocumentOriginal } from "./data/storage.js";
@@ -3855,12 +3856,9 @@ function Independant({
     const normalized = buildBillingChoice(nextChoice);
     setBillingChoice(normalized);
     if (!persistence || !userId) return;
-    const prev =
-      workspaceBoot?.preferences && typeof workspaceBoot.preferences === "object"
-        ? workspaceBoot.preferences
-        : {};
     try {
-      await upsertProfile(userId, { preferences: { ...prev, billing: normalized } });
+      // Minimal billing patch — never re-spread stale workspaceBoot.preferences
+      await persistBillingPreferences(upsertProfile, userId, normalized);
     } catch (err) {
       setToast(err?.message || "Impossible d'enregistrer le choix d'abonnement");
     }
@@ -3909,11 +3907,7 @@ function Independant({
               reconciled.chosenPlan !== base.chosenPlan ||
               reconciled.lastPaymentStatus !== base.lastPaymentStatus)
           ) {
-            const prefs =
-              workspaceBoot?.preferences && typeof workspaceBoot.preferences === "object"
-                ? workspaceBoot.preferences
-                : {};
-            void upsertProfile(userId, { preferences: { ...prefs, billing: reconciled } });
+            void persistBillingPreferences(upsertProfile, userId, reconciled);
           }
           return reconciled;
         });
@@ -6315,12 +6309,9 @@ function Simplifie({
     const normalized = buildBillingChoice(nextChoice);
     setBillingChoice(normalized);
     if (!persistence || !userId) return;
-    const prev =
-      workspaceBoot?.preferences && typeof workspaceBoot.preferences === "object"
-        ? workspaceBoot.preferences
-        : {};
     try {
-      await upsertProfile(userId, { preferences: { ...prev, billing: normalized } });
+      // Minimal billing patch — never re-spread stale workspaceBoot.preferences
+      await persistBillingPreferences(upsertProfile, userId, normalized);
     } catch (err) {
       setToast(err?.message || "Impossible d'enregistrer le choix d'abonnement");
     }

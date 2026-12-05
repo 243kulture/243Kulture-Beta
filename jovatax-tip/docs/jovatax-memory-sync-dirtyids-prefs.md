@@ -24,15 +24,28 @@ Realtime continues to use the shared `dirtyIdsRef` via `useWorkspaceRealtime` �
 
 ## Preferences (no stale `workspaceBoot` spread)
 
-**Problem (pre-fix):** biens/clients debounce did `{ ...workspaceBoot.preferences, realEstate, clients }`. Stale boot prefs (e.g. `pendingAppointment: null`) could overwrite a newer RDV write after `upsertProfile` server merge.
+**Problem (pre-fix):** biens/clients debounce did `{ ...workspaceBoot.preferences, realEstate, clients }`. Stale boot prefs (e.g. `pendingAppointment: null`) could overwrite a newer RDV write after `upsertProfile` server merge. Billing `persistBillingChoice` / reconcile had the same anti-pattern (`{ ...workspaceBoot.preferences, billing }`).
 
 **Fix:** `src/data/prefsPatch.js`
 
 - Debounce sends **minimal** `{ realEstate, clients }` via `buildBiensClientsPrefsPatch`.
 - RDV uses `buildPendingAppointmentPrefsPatch`.
+- Billing uses `buildBillingPrefsPatch` / `persistBillingPreferences` (Independance persist + reconcile, Simplifie persist).
 - Server merge in `upsertProfile` remains `{ ...base.preferences, ...patch }`.
 
-Independent keys (What’s New, billing, theme, RDV) no longer clobber each other through stale boot spreads on the biens/clients path. Same minimal pattern applied to Simplifie biens debounce.
+Independent keys (What’s New, billing, theme, RDV) no longer clobber each other through stale boot spreads on the biens/clients **or billing** paths. Same minimal pattern applied to Simplifie biens debounce.
+
+### JSONB read-modify-write race (not eliminated tip-side)
+
+`upsertProfile` still: **select** preferences → merge in JS → **upsert** whole column. Two concurrent writers that read the same base can drop each other’s patch-only keys (last write wins). Minimal patches shrink the blast radius of *stale boot spreads* but **do not** make concurrent merges atomic.
+
+Safe server approaches (tip docs only — **no SQL applied in this PR**):
+
+1. Atomic SQL merge: `preferences = COALESCE(preferences, '{}'::jsonb) || $patch::jsonb`
+2. SECURITY DEFINER RPC / trigger that merges jsonb in one statement
+3. Optimistic concurrency on `updated_at` with client retry
+
+`demonstratePreferencesRmwRace` in `prefsPatch.js` models the loss for tests. Do **not** claim the race is gone until the server guarantees atomic merge.
 
 ## Demo load / empty clear
 
@@ -49,8 +62,9 @@ Normal debounce syncs stay `allowEmptyClear: false` / non-upsertOnly (soft-archi
 
 ## Tests
 
-- Original memory suite (9 files / 48 tests) + `dirtyIds` / `prefsPatch` / `demoSyncPolicy` / `upsertOnly` regressions.
-- Unit-only — **not** live Realtime / Supabase Beta proof.
+- Original memory suite + `dirtyIds` / `prefsPatch` / `prefsWiring` / `demoSyncPolicy` / `upsertOnly` regressions.
+- `prefsWiring.test.js` source-contracts `jovatax-app.jsx` (billing / biens / RDV / demo) so a JSX revert fails even if helpers stay green.
+- Unit + wiring — **not** live Realtime / Supabase Beta proof.
 
 ## Limits
 
