@@ -1,0 +1,33 @@
+{
+  "appId": "be.jovatax.app",
+  "appName": "Jovatax",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "jovatax"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#0a1f1a",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#0a1f1a"
+    },
+    "Keyboard": {
+      "resize": "body",
+      "resizeOnFullScreen": true
+    }
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "preferredContentMode": "mobile",
+    "scheme": "jovatax"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0a1f1a"
+  }
+}

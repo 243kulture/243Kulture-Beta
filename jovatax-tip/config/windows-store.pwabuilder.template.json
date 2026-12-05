@@ -1,0 +1,29 @@
+{
+  "$schema_note": "Template PWABuilder /msix/generateZip — ne jamais committer de Publisher ID réel ici. Copier vers windows-store.local.json (gitignoré) après Partner Center (login: Jordy.lassman@outlook.com). IDs depuis Product Identity uniquement.",
+  "name": "Jovatax",
+  "packageId": "REPLACE_WITH_PARTNER_CENTER_PACKAGE_IDENTITY_NAME",
+  "applicationId": "Jovatax",
+  "url": "REPLACE_WITH_HTTPS_PWA_URL",
+  "version": "0.1.0.0",
+  "allowSigning": true,
+  "publisher": {
+    "displayName": "REPLACE_WITH_PARTNER_CENTER_PUBLISHER_DISPLAY_NAME",
+    "commonName": "REPLACE_WITH_PARTNER_CENTER_PUBLISHER_CN"
+  },
+  "generateModernPackage": true,
+  "classicPackage": {
+    "generate": true,
+    "version": "0.1.0.0"
+  },
+  "edgeHtmlPackage": {
+    "generate": false
+  },
+  "edgeChannel": "stable",
+  "resourceLanguage": "FR-BE",
+  "usePwaBuilderWithCustomManifest": false,
+  "images": {
+    "baseImage": "REPLACE_WITH_HTTPS_PWA_URL/icons/icon-512.png",
+    "backgroundColor": "transparent",
+    "padding": 0.2
+  }
+}
