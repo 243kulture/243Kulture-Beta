@@ -1,0 +1,36 @@
+---
+import { type Locale, t, localizedPath } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const links = [
+  { href: localizedPath(locale, 'home'), label: copy.nav.home },
+  { href: localizedPath(locale, 'about'), label: copy.nav.about },
+  { href: localizedPath(locale, 'activities'), label: copy.nav.activities },
+  { href: localizedPath(locale, 'projects'), label: copy.nav.projects },
+  { href: localizedPath(locale, 'consulting'), label: copy.nav.consulting },
+  { href: localizedPath(locale, 'news'), label: copy.nav.news },
+  { href: localizedPath(locale, 'contact'), label: copy.nav.contact },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">{copy.brand}</p>
+      <p>{copy.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <div>
+      <p>{copy.linkedin} — {copy.linkedinPlaceholder}</p>
+      <p>{copy.pdf} — {copy.pdfPlaceholder}</p>
+      <p class="footer-note">{copy.footerNote}</p>
+    </div>
+  </div>
+</footer>

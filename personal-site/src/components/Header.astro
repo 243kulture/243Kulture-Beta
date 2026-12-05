@@ -1,0 +1,59 @@
+---
+import MobileNav from './MobileNav';
+import { type Locale, t, locales, localizedPath, switchLocalePath } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  solid?: boolean;
+  currentPath: string;
+}
+
+const { locale, solid = false, currentPath } = Astro.props;
+const copy = t(locale);
+
+const links = [
+  { href: localizedPath(locale, 'home'), label: copy.nav.home },
+  { href: localizedPath(locale, 'about'), label: copy.nav.about },
+  { href: localizedPath(locale, 'activities'), label: copy.nav.activities },
+  { href: localizedPath(locale, 'projects'), label: copy.nav.projects },
+  { href: localizedPath(locale, 'consulting'), label: copy.nav.consulting },
+  { href: localizedPath(locale, 'news'), label: copy.nav.news },
+  { href: localizedPath(locale, 'contact'), label: copy.nav.contact },
+];
+
+const mobileLinks = links.map((l) => ({ href: l.href, label: l.label }));
+---
+
+<header class:list={['site-header', solid && 'is-solid']} data-site-header>
+  <div class="container header-inner">
+    <a class="wordmark" href={localizedPath(locale, 'home')}>{copy.brand}</a>
+    <nav class="nav-desktop" aria-label="Main">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={currentPath.replace(/\/$/, '') === link.href.replace(/\/$/, '') ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" aria-label="Language">
+        {
+          locales.map((code) => (
+            <a
+              href={switchLocalePath(currentPath, code)}
+              aria-current={code === locale ? 'true' : undefined}
+              hreflang={code}
+            >
+              {code.toUpperCase()}
+            </a>
+          ))
+        }
+      </div>
+      <MobileNav client:load links={mobileLinks} />
+    </div>
+  </div>
+</header>

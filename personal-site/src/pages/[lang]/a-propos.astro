@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { isLocale, t, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }, { params: { lang: 'nl' } }];
+}
+
+const locale = Astro.params.lang as string;
+if (!isLocale(locale)) return Astro.redirect('/fr/');
+const lang = locale as Locale;
+const copy = t(lang);
+const pages = await getCollection('page');
+const about = pages.find((p) => p.data.locale === lang && p.id.includes('about'));
+if (!about) return Astro.redirect(`/${lang}/`);
+const { Content } = await render(about);
+---
+
+<BaseLayout
+  locale={lang}
+  title={about.data.title}
+  description={about.data.description}
+  solidHeader
+  pathAfterLocale="a-propos"
+>
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-kicker"><span class="kicker-line"></span><span>{copy.nav.about}</span></div>
+      <h1 class="section-title">{about.data.title}</h1>
+      <p class="page-lede">{about.data.description}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container prose">
+      <Content />
+      <p class="content-gap">{copy.contentGap} — LinkedIn / PDF / photo</p>
+    </div>
+  </section>
+</BaseLayout>

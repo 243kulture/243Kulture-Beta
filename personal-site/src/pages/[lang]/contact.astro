@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactForm from '../../components/ContactForm';
+import { isLocale, t, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }, { params: { lang: 'nl' } }];
+}
+
+const locale = Astro.params.lang as string;
+if (!isLocale(locale)) return Astro.redirect('/fr/');
+const lang = locale as Locale;
+const copy = t(lang);
+---
+
+<BaseLayout
+  locale={lang}
+  title={copy.contact.title}
+  description={copy.contact.lede}
+  solidHeader
+  pathAfterLocale="contact"
+>
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-kicker"><span class="kicker-line"></span><span>{copy.nav.contact}</span></div>
+      <h1 class="section-title">{copy.contact.title}</h1>
+      <p class="page-lede">{copy.contact.lede}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container contact-layout">
+      <div>
+        <ContactForm client:load labels={copy.contact} />
+      </div>
+      <aside>
+        <p><strong>{copy.emailPlaceholder}</strong></p>
+        <p>{copy.phonePlaceholder}</p>
+        <p>{copy.linkedin} — {copy.linkedinPlaceholder}</p>
+        <p>{copy.pdf} — {copy.pdfPlaceholder}</p>
+        <p class="content-gap">{copy.contact.configMissing}</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

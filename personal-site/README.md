@@ -1,23 +1,34 @@
-# Jordy Lassman — site personnel (maquette Accueil)
+# Jordy Lassman — site personnel
 
-Maquette **pré-développement** de la page Accueil. Isolée du produit 243Kulture (`src/` à la racine du repo).
+Site entrepreneurial (Astro + React islands + MDX), isolé du produit 243Kulture.
 
-## Lancer en local
+## Stack
+
+- Astro (SSG) + `@astrojs/react` + `@astrojs/mdx` + `@astrojs/sitemap`
+- i18n : `/fr/`, `/en/`, `/nl/`
+- Contenu : collections Markdown dans `src/content/`
+
+## Développement
 
 ```bash
 cd personal-site
 npm install
+cp .env.example .env   # optionnel
 npm run dev
 ```
 
-Ouvrir l’URL affichée (souvent `http://localhost:5173`).
+## Build
 
-## Stack de cette maquette
+```bash
+npm run build && npm run preview
+```
 
-Vite + React — démonstration de la direction artistique uniquement.
+## Contact
 
-**Stack cible production (à valider) :** Astro 5 + React islands + MDX — voir `/cursor/stores/self/docs/architecture-direction-artistique.md`.
+Le formulaire lit `PUBLIC_FORMSPREE_ID` ou `PUBLIC_CONTACT_FORM_ENDPOINT`. Sans variable, l’UI affiche un message de configuration — aucun secret n’est inventé.
 
 ## Contenu
 
-Les emplacements `[À FOURNIR]` / `[PLACEHOLDER]` sont volontaires : aucune bio, coordonnée, clientèle ou métrique inventée.
+- Consulting & Services = grille Business & Project Consulting (3 colonnes HTVA)
+- Tarifs PM culturel 243Kulture = page projet `/mes-projets/243kulture/`
+- Bio, LinkedIn, email, PDF : à fournir (placeholders honnêtes)
