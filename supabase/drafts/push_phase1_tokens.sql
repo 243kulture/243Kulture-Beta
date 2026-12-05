@@ -1,8 +1,8 @@
 -- 243Kulture — Push Phase 1 : préférences, devices (tokens), présence, journal d'envoi
 --
--- DRAFT — NON APPLIQUÉ. Ne pas exécuter en prod sans OK explicite.
--- Quand validé : copier vers supabase/migrations/<timestamp>_push_phase1_tokens.sql
--- puis exécuter dans le SQL Editor (même procédure que P1).
+-- PROMOTED 2026-12-05 → supabase/migrations/20261205_push_phase1_tokens.sql
+-- Kept here as a pointer for auditors / prior checklist links. Prefer the migration.
+-- Soft isolation A: 243 never writes jovatax_*. Flags stay OFF in app (VITE_PUSH_ENABLED default false).
 --
 -- Additive / idempotente. À exécuter APRÈS 20261011_p7_user_follows.sql.
 -- Aucun secret ici : FCM / APNs vivent dans Supabase Edge Function secrets (dispatch-push).
