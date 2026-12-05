@@ -1,0 +1,13 @@
+BUREAUPLUS SPRL
+Rue de la Loi 16, 1000 Bruxelles
+BE0123.456.789
+FACTURE FAC-2026-0847
+Date facture : 15/03/2026
+Echeance : 14/04/2026
+Client : Demo Independant BE
+Objet : Abonnement logiciel comptable
+Ligne 1  Abonnement Pro mensuel          100.00 EUR
+Total HTVA                               100.00 EUR
+TVA 21 %                                  21.00 EUR
+Total TTC                                121.00 EUR
+IBAN BE68 5390 0754 7034  - Merci pour votre confiance.

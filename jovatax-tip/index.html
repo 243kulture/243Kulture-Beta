@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5"
+    />
+    <meta name="application-name" content="Jovatax" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Jovatax" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0a1f1a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      /* Tip thème : green brand défaut avant bundle (aligné site marque). */
+      (function () {
+        try {
+          var t = localStorage.getItem("jovatax.app_theme");
+          if (t !== "green" && t !== "white") t = "green";
+          document.documentElement.setAttribute("data-jt-theme", t);
+        } catch (e) {
+          document.documentElement.setAttribute("data-jt-theme", "green");
+        }
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Jovatax — ta compta, sans compta. Comptabilité et fiscalité pour indépendants en Belgique."
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/jovatax-icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>Jovatax — ta compta, sans compta</title>
+  </head>
+  <body class="nt-safe-x">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+/*
+  Breakpoints bêta multiplateforme (6 usages) :
+  xs 360  — téléphone étroit
+  sm 480  — grand téléphone / landscape phone
+  md 768  — tablette portrait / bascule nav
+  lg 1024 — tablette landscape / petit desktop
+  xl 1280 — desktop
+  2xl 1536 — large desktop
+*/
+@theme {
+  --breakpoint-xs: 360px;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/*
+  Identité Jovatax — tokens (alignés site marque)
+  brand deep #0a1f1a / #123B32 · gold #F4B740
+  Thèmes app : data-jt-theme=green (défaut brand) | white (look actuel)
+  Les vars sont aussi poussées au runtime par src/ui/appTheme.js
+*/
+:root,
+html[data-jt-theme="green"] {
+  --jt-brand: #123b32;
+  --jt-brand-action: #f4b740;
+  --jt-brand-soft: rgba(244, 183, 64, 0.16);
+  --jt-success: #3ddc97;
+  --jt-success-soft: rgba(61, 220, 151, 0.14);
+  --jt-accent: #f4b740;
+  --jt-paper: #0a1f1a;
+  --jt-paper-deep: #0a1f1a;
+  --jt-surface: #123b32;
+  --jt-ink: #e8f2ee;
+  --jt-line: rgba(244, 183, 64, 0.22);
+  --jt-line-soft: rgba(232, 242, 238, 0.08);
+  --jt-muted: #a8c0b6;
+  --jt-link: #7eb8d4;
+  --jt-link-soft: rgba(47, 106, 135, 0.28);
+  --jt-l1: #d5e4de;
+  --jt-l2: #a8c0b6;
+  --jt-l3: #7f9b90;
+  --jt-alert: #f97066;
+  --jt-alert-soft: rgba(180, 35, 24, 0.22);
+  --jt-estimate-soft: rgba(232, 242, 238, 0.08);
+  --jt-missing-soft: rgba(244, 183, 64, 0.14);
+  --jt-missing-fg: #f4b740;
+  --jt-warn-fg: #f4b740;
+  --jt-warn-soft: rgba(244, 183, 64, 0.18);
+  --jt-on-brand: #0a1f1a;
+  --jt-atmosphere:
+    radial-gradient(120% 80% at 8% -8%, rgba(244, 183, 64, 0.14), transparent 55%),
+    radial-gradient(90% 60% at 100% 0%, rgba(18, 59, 50, 0.55), transparent 48%),
+    linear-gradient(180deg, #0a1f1a 0%, #0d2822 45%, #123b32 100%);
+}
+
+html[data-jt-theme="white"] {
+  --jt-brand: #123b32;
+  --jt-brand-action: #123b32;
+  --jt-brand-soft: #e6efec;
+  --jt-success: #16a34a;
+  --jt-success-soft: #e8f8ee;
+  --jt-accent: #f4b740;
+  --jt-paper: #f8fafc;
+  --jt-paper-deep: #eef2f6;
+  --jt-surface: #ffffff;
+  --jt-ink: #1f2937;
+  --jt-line: #e2e8f0;
+  --jt-line-soft: rgba(31, 41, 55, 0.07);
+  --jt-muted: #64748b;
+  --jt-link: #2f6a87;
+  --jt-link-soft: #e8f1f5;
+  --jt-l1: #334155;
+  --jt-l2: #475569;
+  --jt-l3: #64748b;
+  --jt-alert: #b42318;
+  --jt-alert-soft: #fef3f2;
+  --jt-estimate-soft: #eef2f6;
+  --jt-missing-soft: #fff7e6;
+  --jt-missing-fg: #92610a;
+  --jt-warn-fg: #92610a;
+  --jt-warn-soft: #fff4d6;
+  --jt-on-brand: #ffffff;
+  --jt-atmosphere:
+    radial-gradient(120% 80% at 8% -8%, rgba(18, 59, 50, 0.1), transparent 55%),
+    radial-gradient(90% 60% at 100% 0%, rgba(244, 183, 64, 0.16), transparent 48%),
+    linear-gradient(180deg, #f8fafc 0%, #f3f6f4 45%, #eef2f0 100%);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--jt-paper);
+  color: var(--jt-ink);
+}
+
+.nt-safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.nt-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.nt-safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.nt-atmosphere {
+  background: var(--jt-atmosphere);
+  background-attachment: fixed;
+}
+
+.nt-tabbar {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  min-height: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--jt-surface) 92%, transparent);
+}
+
+.nt-tabbar::-webkit-scrollbar {
+  display: none;
+}
+
+.nt-tabbar button {
+  min-height: 48px;
+  min-width: 48px;
+  flex: 1 1 0;
+  transition: color 0.12s ease;
+}
+
+.nt-tabbar button[aria-current="page"] .nt-tab-dot {
+  opacity: 1;
+}
+
+.nt-tab-dot {
+  display: block;
+  width: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--jt-accent);
+  transform: scaleX(1);
+  opacity: 0;
+}
+
+.nt-fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jt-brand-action, var(--jt-brand));
+  color: var(--jt-on-brand, #fff);
+  box-shadow: 0 6px 16px rgba(18, 59, 50, 0.22);
+}
+
+html[data-jt-theme="green"] .nt-fab {
+  box-shadow: 0 6px 18px rgba(244, 183, 64, 0.28);
+}
+
+.nt-fab:active {
+  transform: scale(0.96);
+}
+
+@media (min-width: 768px) {
+  .nt-fab {
+    display: none;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .nt-tabbar button span.font-medium {
+    font-size: 10px;
+  }
+}
+
+html.nt-keyboard-open .nt-main-pad-mobile {
+  padding-bottom: 1rem;
+}
+
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  a {
+    touch-action: manipulation;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.nt-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.nt-status--confirmed {
+  background: var(--jt-success-soft);
+  color: var(--jt-success);
+}
+.nt-status--estimate {
+  background: var(--jt-estimate-soft);
+  color: var(--jt-l1);
+}
+.nt-status--missing {
+  background: var(--jt-missing-soft);
+  color: var(--jt-missing-fg);
+}
+.nt-status--overdue,
+.nt-status--action {
+  background: var(--jt-alert-soft);
+  color: var(--jt-alert);
+}
+.nt-status--warn {
+  background: var(--jt-warn-soft);
+  color: var(--jt-warn-fg);
+}
+
+.nt-link {
+  color: var(--jt-link);
+  text-underline-offset: 2px;
+}
+
+/* Perf mobile (Samsung) : pas d'enter auto ni délais empilés.
+   Sheets / toast : apparition courte ; reduced-motion = none. */
+@keyframes ntUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.nt-enter,
+.nt-enter-delay-1,
+.nt-enter-delay-2,
+.nt-enter-delay-3 {
+  animation: none;
+}
+
+.nt-confirm-pulse:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-confirm-pulse,
+  .nt-tab-dot,
+  .nt-fab,
+  .nt-sheet,
+  .nt-toast {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Sync / update / what’s new — tip memory-sync */
+.nt-sync {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--jt-surface);
+  color: var(--jt-ink);
+  border: 1px solid var(--jt-line);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+.nt-sync--busy { opacity: 0.92; }
+.nt-sync--ok { border-color: var(--jt-success); color: var(--jt-success); }
+.nt-sync--error { border-color: #e07070; color: #e07070; }
+.nt-sync--offline { border-color: var(--jt-accent); color: var(--jt-accent); }
+
+.nt-update-gate {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--jt-paper-deep);
+  color: var(--jt-ink);
+}
+.nt-update-gate__card {
+  max-width: 420px;
+  width: 100%;
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--jt-surface);
+  border: 1px solid var(--jt-line);
+}
+.nt-update-gate__card h1 {
+  font-size: 1.35rem;
+  margin: 0 0 12px;
+}
+.nt-update-gate__meta {
+  font-size: 12px;
+  opacity: 0.7;
+  margin: 12px 0 20px;
+}
+.nt-update-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--jt-surface);
+  border: 1px solid var(--jt-accent);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+.nt-update-banner p { margin: 4px 0 0; font-size: 13px; opacity: 0.85; }
+
+.nt-whatsnew {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.nt-whatsnew__card {
+  pointer-events: auto;
+  max-width: 400px;
+  width: 100%;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--jt-surface);
+  border: 1px solid var(--jt-line);
+  color: var(--jt-ink);
+}
+.nt-whatsnew__card h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.nt-whatsnew__ver { font-size: 12px; opacity: 0.65; margin: 0 0 14px; }
+.nt-whatsnew ul { margin: 0 0 18px; padding-left: 0; list-style: none; }
+.nt-whatsnew li { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+.nt-whatsnew__type {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--jt-accent);
+}
