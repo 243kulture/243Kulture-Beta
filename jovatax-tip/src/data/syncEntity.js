@@ -11,21 +11,26 @@ import { enqueueOfflineWrite, flushOfflineQueue } from "../lib/offlineQueue.js";
  * @param {string} table
  * @param {string} userId
  * @param {any[]} items
- * @param {{ allowEmptyClear?: boolean, hardDeleteIds?: string[], onPhase?: (p: SyncPhase, detail?: any) => void }} [opts]
+ * @param {{ allowEmptyClear?: boolean, hardDeleteIds?: string[], upsertOnly?: boolean, onPhase?: (p: SyncPhase, detail?: any) => void }} [opts]
  */
 export async function syncEntityCollection(table, userId, items, opts = {}) {
   const sb = getSupabase();
   const onPhase = opts.onPhase || (() => {});
+  const queuedOpts = {
+    allowEmptyClear: !!opts.allowEmptyClear,
+    hardDeleteIds: opts.hardDeleteIds || [],
+    upsertOnly: !!opts.upsertOnly,
+  };
 
   if (!sb) {
     onPhase("offline", { reason: "no_supabase" });
-    enqueueOfflineWrite({ kind: "entity_sync", table, userId, items, opts: { allowEmptyClear: !!opts.allowEmptyClear, hardDeleteIds: opts.hardDeleteIds || [] } });
+    enqueueOfflineWrite({ kind: "entity_sync", table, userId, items, opts: queuedOpts });
     return { ok: false, offline: true, confirmed: false };
   }
 
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     onPhase("offline");
-    enqueueOfflineWrite({ kind: "entity_sync", table, userId, items, opts: { allowEmptyClear: !!opts.allowEmptyClear, hardDeleteIds: opts.hardDeleteIds || [] } });
+    enqueueOfflineWrite({ kind: "entity_sync", table, userId, items, opts: queuedOpts });
     return { ok: false, offline: true, confirmed: false };
   }
 
@@ -42,6 +47,7 @@ export async function syncEntityCollection(table, userId, items, opts = {}) {
       remoteRows: remoteRows || [],
       allowEmptyClear: !!opts.allowEmptyClear,
       hardDeleteIds: opts.hardDeleteIds || [],
+      upsertOnly: !!opts.upsertOnly,
     });
 
     if (plan.protectedEmpty) {
@@ -73,7 +79,7 @@ export async function syncEntityCollection(table, userId, items, opts = {}) {
     return { ok: true, confirmed: true, plan };
   } catch (err) {
     onPhase("error", { message: err?.message || String(err) });
-    enqueueOfflineWrite({ kind: "entity_sync", table, userId, items, opts: { allowEmptyClear: !!opts.allowEmptyClear, hardDeleteIds: opts.hardDeleteIds || [] } });
+    enqueueOfflineWrite({ kind: "entity_sync", table, userId, items, opts: queuedOpts });
     return { ok: false, confirmed: false, error: err };
   }
 }
@@ -105,6 +111,7 @@ export async function resumeOfflineSync(opts = {}) {
     await syncEntityCollection(job.table, job.userId, job.items, {
       allowEmptyClear: !!job.opts?.allowEmptyClear,
       hardDeleteIds: job.opts?.hardDeleteIds || [],
+      upsertOnly: !!job.opts?.upsertOnly,
       // éviter re-enqueue en cascade : onPhase no-op pendant flush interne
       onPhase: () => {},
     });

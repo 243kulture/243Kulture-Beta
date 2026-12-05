@@ -177,6 +177,12 @@ import { applyOverdueFromDates } from "./automation/overdue.js";
 import { useDebouncedEffect } from "./hooks/useDebouncedCallback.js";
 import { effectivePlanWithServer, canActivatePaidPlan, isMollieConfigured, assistantAiProviderStatus, isPremiumLike } from "./billing/planAccess.js";
 import { tagDemoDataset } from "./data/demoDataset.js";
+import { markCollectionDirty, clearConfirmedDirtyIds } from "./data/dirtyIds.js";
+import {
+  buildBiensClientsPrefsPatch,
+  buildPendingAppointmentPrefsPatch,
+} from "./data/prefsPatch.js";
+import { demoLoadSyncOpts, demoClearSyncOpts, confirmDemoClear } from "./data/demoSyncPolicy.js";
 import { uploadExpenseJustificatif, uploadDocumentOriginal } from "./data/storage.js";
 import {
   analyzeDocumentFile,
@@ -3935,7 +3941,10 @@ function Independant({
   );
   const [biens, setBiens] = useState(() => biensFromPreferences(workspaceBoot?.preferences));
   const dirtyIdsRef = useRef(new Set());
+  /** Per-id dirty generation — scoped clear must not drop re-dirtied / other-collection IDs. */
+  const dirtyGenerationsRef = useRef(new Map());
   const viderExemples = () => {
+    if (persistence && userId && !confirmDemoClear()) return;
     setFactures([]);
     setDepenses([]);
     setDocs([]);
@@ -3943,7 +3952,7 @@ function Independant({
     setToast("Exemples effacés : ajoute ta première facture ou dépense.");
     if (persistence && userId) {
       void upsertProfile(userId, { demoSamples: false, cashStart });
-      const clearOpts = { allowEmptyClear: true, onPhase: reportEntityPhase };
+      const clearOpts = demoClearSyncOpts({ onPhase: reportEntityPhase });
       void syncInvoices(userId, [], clearOpts);
       void syncExpenses(userId, [], clearOpts);
       void syncDocuments(userId, [], clearOpts);
@@ -3958,7 +3967,8 @@ function Independant({
     setToast("Données d'exemple chargées — elles ne remplacent pas un dossier réel.");
     if (persistence && userId) {
       void upsertProfile(userId, { demoSamples: true, cashStart: CASH_DEPART });
-      const opts = { allowEmptyClear: true, onPhase: reportEntityPhase };
+      // Upsert-only: never soft-archive remote real rows absent from the demo set.
+      const opts = demoLoadSyncOpts({ onPhase: reportEntityPhase });
       void syncInvoices(userId, tagDemoDataset(FACTURES_INIT), opts);
       void syncExpenses(userId, tagDemoDataset(DEPENSES_INIT), opts);
       void syncDocuments(userId, tagDemoDataset(DOCS_INIT), opts);
@@ -4039,25 +4049,25 @@ function Independant({
 
   useDebouncedEffect(() => {
     if (!persistence || !userId) return;
-    for (const f of factures) if (f?.id != null) dirtyIdsRef.current.add(String(f.id));
+    const snapshot = markCollectionDirty(dirtyIdsRef.current, dirtyGenerationsRef.current, factures);
     void syncInvoices(userId, factures, { onPhase: reportEntityPhase }).then((r) => {
-      if (r?.confirmed) dirtyIdsRef.current.clear();
+      if (r?.confirmed) clearConfirmedDirtyIds(dirtyIdsRef.current, dirtyGenerationsRef.current, snapshot);
     });
   }, [factures, persistence, userId]);
 
   useDebouncedEffect(() => {
     if (!persistence || !userId) return;
-    for (const e of depenses) if (e?.id != null) dirtyIdsRef.current.add(String(e.id));
+    const snapshot = markCollectionDirty(dirtyIdsRef.current, dirtyGenerationsRef.current, depenses);
     void syncExpenses(userId, depenses, { onPhase: reportEntityPhase }).then((r) => {
-      if (r?.confirmed) dirtyIdsRef.current.clear();
+      if (r?.confirmed) clearConfirmedDirtyIds(dirtyIdsRef.current, dirtyGenerationsRef.current, snapshot);
     });
   }, [depenses, persistence, userId]);
 
   useDebouncedEffect(() => {
     if (!persistence || !userId) return;
-    for (const d of docs) if (d?.id != null) dirtyIdsRef.current.add(String(d.id));
+    const snapshot = markCollectionDirty(dirtyIdsRef.current, dirtyGenerationsRef.current, docs);
     void syncDocuments(userId, docs, { onPhase: reportEntityPhase }).then((r) => {
-      if (r?.confirmed) dirtyIdsRef.current.clear();
+      if (r?.confirmed) clearConfirmedDirtyIds(dirtyIdsRef.current, dirtyGenerationsRef.current, snapshot);
     });
   }, [docs, persistence, userId]);
 
@@ -4111,9 +4121,12 @@ function Independant({
 
   useDebouncedEffect(() => {
     if (!persistence || !userId) return;
-    const prev = workspaceBoot?.preferences && typeof workspaceBoot.preferences === "object" ? workspaceBoot.preferences : {};
+    // Minimal patch only — never re-spread stale workspaceBoot.preferences
+    // (would overwrite newer pendingAppointment / What’s New / billing).
     reportEntityPhase("saving");
-    void upsertProfile(userId, { preferences: { ...prev, realEstate: { biens }, clients: clientsList } })
+    void upsertProfile(userId, {
+      preferences: buildBiensClientsPrefsPatch({ biens, clients: clientsList }),
+    })
       .then(() => reportEntityPhase("saved", { confirmed: true, table: "prefs" }))
       .catch((err) => reportEntityPhase("error", { message: err?.message }));
   }, [biens, clientsList, persistence, userId]);
@@ -4133,7 +4146,7 @@ function Independant({
       `Créneau noté : ${jourLong(creneauChoisi.date)} à ${creneauChoisi.heure}. Pas de réservation calendrier automatique — confirme avec ton comptable.`
     );
     if (persistence && userId) {
-      void upsertProfile(userId, { preferences: { pendingAppointment: next } });
+      void upsertProfile(userId, { preferences: buildPendingAppointmentPrefsPatch(next) });
     }
   };
 
@@ -4142,7 +4155,7 @@ function Independant({
     setSheetRdv(false);
     setToast("Demande de RDV annulée (pas de calendrier externe)");
     if (persistence && userId) {
-      void upsertProfile(userId, { preferences: { pendingAppointment: null } });
+      void upsertProfile(userId, { preferences: buildPendingAppointmentPrefsPatch(null) });
     }
   };
 
@@ -6393,8 +6406,8 @@ function Simplifie({
 
   useDebouncedEffect(() => {
     if (!persistence || !userId) return;
-    const prev = workspaceBoot?.preferences && typeof workspaceBoot.preferences === "object" ? workspaceBoot.preferences : {};
-    void upsertProfile(userId, { preferences: { ...prev, realEstate: { biens } } });
+    // Minimal patch — server upsertProfile merges into current preferences.
+    void upsertProfile(userId, { preferences: buildBiensClientsPrefsPatch({ biens }) });
   }, [biens, persistence, userId]);
   const [toast, setToast] = useState(null);
   const [sheetDoc, setSheetDoc] = useState(null);

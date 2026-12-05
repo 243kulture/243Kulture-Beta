@@ -26,9 +26,9 @@ export function compareUpdatedAt(a, b) {
 
 /**
  * Planifie upserts + soft-archives à partir du local et du remote.
- * @param {{ localItems: any[], remoteRows: { id: string, payload: any, updated_at?: string }[], allowEmptyClear?: boolean, hardDeleteIds?: string[] }} args
+ * @param {{ localItems: any[], remoteRows: { id: string, payload: any, updated_at?: string }[], allowEmptyClear?: boolean, hardDeleteIds?: string[], upsertOnly?: boolean }} args
  */
-export function planEntitySync({ localItems, remoteRows, allowEmptyClear = false, hardDeleteIds = [] }) {
+export function planEntitySync({ localItems, remoteRows, allowEmptyClear = false, hardDeleteIds = [], upsertOnly = false }) {
   const local = Array.isArray(localItems) ? localItems : [];
   const remote = Array.isArray(remoteRows) ? remoteRows : [];
   const hard = new Set((hardDeleteIds || []).map(String));
@@ -77,6 +77,11 @@ export function planEntitySync({ localItems, remoteRows, allowEmptyClear = false
       continue;
     }
     upserts.push(stamped);
+  }
+
+  // Demo load / upsert-only : never soft-archive or hard-delete remotes absent from local
+  if (upsertOnly) {
+    return { upserts, softArchives, hardDeletes: [], skippedConflicts, protectedEmpty: false, upsertOnly: true };
   }
 
   // Garde-fou : liste locale vide sans flag = ne rien supprimer (évite wipe partiel race)

@@ -78,6 +78,21 @@ describe("planEntitySync", () => {
     expect(plan.hardDeletes).toEqual(["gone"]);
     expect(plan.softArchives.find((x) => x.id === "gone")).toBeUndefined();
   });
+
+  it("upsertOnly skips soft-archive of remotes absent from local", () => {
+    const plan = planEntitySync({
+      localItems: [{ id: "demo-1", dataset: "demo" }],
+      remoteRows: [
+        { id: "demo-1", payload: { id: "demo-1" } },
+        { id: "real-99", payload: { id: "real-99", amount: 500 } },
+      ],
+      upsertOnly: true,
+    });
+    expect(plan.upserts.map((x) => x.id)).toContain("demo-1");
+    expect(plan.softArchives).toHaveLength(0);
+    expect(plan.hardDeletes).toHaveLength(0);
+    expect(plan.upsertOnly).toBe(true);
+  });
 });
 
 describe("mergeRemoteEntity / dedupe", () => {
