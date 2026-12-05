@@ -714,6 +714,163 @@
   }
 }
 
+/* —— Pricing (editorial tiers, not card farm) —— */
+.section-pricing {
+  background:
+    linear-gradient(180deg, var(--color-paper) 0%, #eef3f8 100%);
+  border-top: 1px solid var(--color-line);
+}
+
+.pricing-intro {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  max-width: 40rem;
+}
+
+.pricing-lede {
+  margin: 0;
+  color: rgba(19, 37, 54, 0.72);
+  font-size: 1.05rem;
+}
+
+.pricing-grid {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.pricing-tier {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.pricing-tier:last-child {
+  border-bottom: 0;
+}
+
+.pricing-tier-head {
+  margin-bottom: 1.25rem;
+}
+
+.pricing-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--color-electric);
+  margin-bottom: 0.55rem;
+}
+
+.pricing-cadence {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(19, 37, 54, 0.5);
+}
+
+.pricing-tier h3 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.6vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--color-night);
+}
+
+.pricing-amount {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-electric-deep);
+}
+
+.pricing-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(19, 37, 54, 0.68);
+}
+
+.pricing-deliverables {
+  margin: 0 0 0.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pricing-deliverables li {
+  position: relative;
+  padding: 0.65rem 0 0.65rem 1.1rem;
+  border-top: 1px solid var(--color-line);
+  color: rgba(19, 37, 54, 0.78);
+  font-size: 0.95rem;
+}
+
+.pricing-deliverables li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  width: 0.4rem;
+  height: 1px;
+  background: var(--color-electric);
+}
+
+.pricing-tier .text-link {
+  margin-top: 1rem;
+}
+
+.pricing-tier.is-featured {
+  background: rgba(31, 111, 235, 0.04);
+}
+
+.pricing-footnote {
+  margin-top: 2.5rem;
+  max-width: 40rem;
+}
+
+.pricing-footnote p {
+  margin: 0 0 1rem;
+  color: rgba(19, 37, 54, 0.7);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 960px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 0;
+  }
+
+  .pricing-tier {
+    padding: 2.25rem 1.5rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-line);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pricing-tier:first-child {
+    padding-left: 0;
+  }
+
+  .pricing-tier:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .pricing-tier.is-featured {
+    background: transparent;
+    box-shadow: inset 0 3px 0 0 var(--color-electric);
+  }
+
+  .pricing-tier .text-link {
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+}
+
 /* —— News —— */
 .section-news {
   background: var(--color-mist);
