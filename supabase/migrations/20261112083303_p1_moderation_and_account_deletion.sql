@@ -1,6 +1,9 @@
 -- 243Kulture — P1 : signalements (file de modération) + demande de suppression de compte
 -- Additive / idempotente. À exécuter APRÈS P7/P8.
 --
+-- Soft isolation A (2026-12-05 user GO): 243Kulture never writes/moves/deletes jovatax_*.
+-- This migration only adds 243 objects (profiles column + moderation/deletion tables + RPCs).
+--
 -- Règles produit :
 -- - Les signalements entrent en file (status = pending). AUCUNE sanction auto (ban/suspension).
 -- - La suppression Auth réelle passe par l'Edge Function `delete-account` (service_role).
