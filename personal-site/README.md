@@ -1,4 +1,4 @@
-# Jordy Lassman — site personnel
+# Diasiwa Mayasi — site personnel
 
 Site entrepreneurial (Astro + React islands + MDX), isolé du produit 243Kulture.
 

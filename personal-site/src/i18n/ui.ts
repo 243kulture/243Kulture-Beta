@@ -8,7 +8,7 @@ export function isLocale(value: string): value is Locale {
 
 export const ui = {
   fr: {
-    brand: 'Jordy Lassman',
+    brand: 'Diasiwa Mayasi',
     tagline: 'Entrepreneur · Consultant · Développeur de projets',
     taglineLines: ['Entrepreneur · Consultant ·', 'Développeur de projets'],
     heroLede:
@@ -79,13 +79,13 @@ export const ui = {
         'Formulaire non configuré : définissez PUBLIC_FORMSPREE_ID (ou l’endpoint contact) dans l’environnement.',
     },
     seo: {
-      siteName: 'Jordy Lassman',
+      siteName: 'Diasiwa Mayasi',
       defaultDescription:
         'Entrepreneur, consultant and project developer — structure, finance, and websites or apps that make client appointment booking easier.',
     },
   },
   en: {
-    brand: 'Jordy Lassman',
+    brand: 'Diasiwa Mayasi',
     tagline: 'Entrepreneur · Consultant · Project developer',
     taglineLines: ['Entrepreneur · Consultant ·', 'Project developer'],
     heroLede:
@@ -156,13 +156,13 @@ export const ui = {
         'Form not configured: set PUBLIC_FORMSPREE_ID (or the contact endpoint) in the environment.',
     },
     seo: {
-      siteName: 'Jordy Lassman',
+      siteName: 'Diasiwa Mayasi',
       defaultDescription:
         'Entrepreneur, consultant and project developer — structure, finance, and websites or apps that make client appointment booking easier.',
     },
   },
   nl: {
-    brand: 'Jordy Lassman',
+    brand: 'Diasiwa Mayasi',
     tagline: 'Entrepreneur · Consultant · Projectontwikkelaar',
     taglineLines: ['Entrepreneur · Consultant ·', 'Projectontwikkelaar'],
     heroLede:
@@ -233,7 +233,7 @@ export const ui = {
         'Formulier niet geconfigureerd: stel PUBLIC_FORMSPREE_ID (of het contact-endpoint) in de omgeving in.',
     },
     seo: {
-      siteName: 'Jordy Lassman',
+      siteName: 'Diasiwa Mayasi',
       defaultDescription:
         'Entrepreneur, consultant en projectontwikkelaar — structurering, finance, en websites of apps die afspraken met klanten eenvoudiger maken.',
     },

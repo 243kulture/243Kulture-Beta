@@ -4,17 +4,17 @@ export const photos = {
   hero: {
     src: '/media/portraits/01-walking-vest-briefcase.jpg',
     alt: {
-      fr: 'Jordy Lassman en marche, mallette à la main',
-      en: 'Jordy Lassman walking with a briefcase',
-      nl: 'Jordy Lassman wandelend met aktetas',
+      fr: 'Diasiwa Mayasi en marche, mallette à la main',
+      en: 'Diasiwa Mayasi walking with a briefcase',
+      nl: 'Diasiwa Mayasi wandelend met aktetas',
     },
   },
   aboutPrimary: {
     src: '/media/portraits/02-suit-navy-check-pole.jpg',
     alt: {
-      fr: 'Portrait en costume — Jordy Lassman',
-      en: 'Portrait in a suit — Jordy Lassman',
-      nl: 'Portret in kostuum — Jordy Lassman',
+      fr: 'Portrait en costume — Diasiwa Mayasi',
+      en: 'Portrait in a suit — Diasiwa Mayasi',
+      nl: 'Portret in kostuum — Diasiwa Mayasi',
     },
   },
   aboutWork: {
