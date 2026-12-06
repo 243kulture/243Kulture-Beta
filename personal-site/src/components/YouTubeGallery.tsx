@@ -35,7 +35,6 @@ function PlaceholderTile({
       <div className="yt-tile__meta">
         <h3 className="yt-tile__title">{videoTitle(video, locale)}</h3>
         <p className="yt-tile__hint">{hint}</p>
-        {video.note && <p className="yt-tile__note">{video.note}</p>}
       </div>
     </article>
   );

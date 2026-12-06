@@ -906,6 +906,11 @@
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.yt-embed__frame {
+  overflow: hidden;
 }
 
 .yt-embed__poster img,
@@ -921,7 +926,7 @@
 .yt-tile__poster:hover img,
 .yt-embed__poster:focus-visible img,
 .yt-tile__poster:focus-visible img {
-  transform: scale(1.03);
+  transform: scale(1.015);
   filter: saturate(1) contrast(1.06);
 }
 
