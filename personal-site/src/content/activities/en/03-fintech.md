@@ -1,6 +1,6 @@
 ---
-title: Fintech & SaaS
+title: Booking sites & apps · SaaS
 locale: en
 order: 3
-summary: Designing and steering digital products around tax, accounting and financial flows.
+summary: Published offer “Custom booking websites & apps” (Essential, Business, Custom) — plus products around tax / financial flows.
 ---

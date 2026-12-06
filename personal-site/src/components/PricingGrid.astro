@@ -1,6 +1,6 @@
 ---
 import { type Locale, localizedPath } from '../i18n/ui';
-import { TIERS, UI } from '../i18n/pricing';
+import { TIERS, BOOKING_TIERS, UI } from '../i18n/pricing';
 
 interface Props {
   locale: Locale;
@@ -10,6 +10,7 @@ interface Props {
 const { locale, compact = false } = Astro.props;
 const ui = UI[locale];
 const tiers = TIERS[locale];
+const bookingTiers = BOOKING_TIERS[locale];
 const contactHref = localizedPath(locale, 'contact');
 const consultingHref = localizedPath(locale, 'consulting');
 ---
@@ -57,6 +58,54 @@ const consultingHref = localizedPath(locale, 'consulting');
 </div>
 
 {
+  compact ? (
+    <div class="booking-teaser">
+      <div class="section-kicker" style="margin-bottom:0.85rem">
+        <span class="kicker-line"></span>
+        <span>{ui.bookingKicker}</span>
+      </div>
+      <h3 class="booking-teaser__title">{ui.bookingTeaserTitle}</h3>
+      <p class="page-lede" style="margin-bottom:1.25rem">{ui.bookingTeaserLede}</p>
+      <a class="btn btn-primary" href={consultingHref}>{ui.bookingSeeFull}</a>
+    </div>
+  ) : (
+    <section class="booking-offer" aria-labelledby="booking-offer-title">
+      <p class="pricing-note">{ui.bookingSectionNote}</p>
+      <div class="section-kicker">
+        <span class="kicker-line"></span>
+        <span>{ui.bookingKicker}</span>
+      </div>
+      <h2 id="booking-offer-title" class="section-title" style="font-size:clamp(1.75rem, 3vw, 2.35rem)">
+        {ui.bookingTitle}
+      </h2>
+      <p class="page-lede">{ui.bookingLede}</p>
+      <div class="pricing-grid booking-grid" role="list">
+        {bookingTiers.map((tier) => (
+          <article class:list={['pricing-tier', tier.featured && 'is-featured']} role="listitem">
+            <header>
+              <span class="pricing-num">{tier.num}</span>
+              <p class="pricing-cadence">{tier.cadence}</p>
+              <h3>{tier.name}</h3>
+              <p class="pricing-amount">{tier.price}</p>
+            </header>
+            <p class="pricing-intro-text">{tier.intro}</p>
+            <ul class="pricing-deliverables">
+              {tier.bullets.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <a class="text-link" href={contactHref}>
+              {tier.cta}
+            </a>
+          </article>
+        ))}
+      </div>
+      <p class="htva-banner booking-maintenance">{ui.bookingMaintenance}</p>
+    </section>
+  )
+}
+
+{
   !compact && (
     <>
       <article class="consultation-band">
@@ -101,7 +150,7 @@ const consultingHref = localizedPath(locale, 'consulting');
 {
   compact && (
     <p style="margin-top:2rem">
-      <a class="btn btn-primary" href={consultingHref}>
+      <a class="btn btn-ghost" href={consultingHref}>
         {ui.seeFull}
       </a>
     </p>

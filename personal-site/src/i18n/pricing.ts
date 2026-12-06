@@ -9,11 +9,11 @@ export const UI = {
     consultingKicker: 'Consulting & Services',
     teaserTitle: 'Accompagnement professionnel',
     teaserLede:
-      'Diagnostic, accompagnement opérationnel ou partenariat dans la durée — pour structurer votre activité et clarifier vos priorités.',
+      'Diagnostic, accompagnement opérationnel ou partenariat — pour structurer votre activité, et si besoin concevoir le site ou l’app qui facilite la prise de rendez-vous avec votre clientèle.',
     seeFull: 'Voir Consulting & Services',
     fullTitle: 'Consulting & Services',
     fullLede:
-      'Accompagnement des indépendants, entrepreneurs, petites entreprises, ASBL et PME : organisation, suivi budgétaire et développement de projet.',
+      'Accompagnement des indépendants, entrepreneurs, petites entreprises, ASBL et PME : organisation, suivi budgétaire, développement de projet — et conception de sites ou d’applications pour que votre clientèle prenne rendez-vous facilement.',
     htvaNote:
       'Tous les tarifs sont exprimés en euros hors TVA (HTVA). La TVA est ajoutée au taux légal applicable. Chaque mission fait l’objet d’un devis précisant livrables et modalités.',
     consultationTitle: 'Consultation professionnelle',
@@ -28,7 +28,7 @@ export const UI = {
     ],
     limitsTitle: 'Cadre professionnel',
     limitsIntro:
-      'Ces prestations portent sur le project management entrepreneurial, l’organisation administrative, le suivi budgétaire et la préparation documentaire.',
+      'Ces prestations portent sur le project management entrepreneurial, l’organisation administrative, le suivi budgétaire, la préparation documentaire, et l’offre publiée de sites & apps de réservation (Essentiel / Business / Sur-mesure).',
     limits: [
       'Pas de tenue de comptabilité pour tiers',
       'Pas de certification comptable',
@@ -41,6 +41,17 @@ export const UI = {
     optionBp: 'Option — Accompagnement avec business plan',
     optionBpPrice: '1 250 € HTVA',
     bpAlone: 'Business plan seul : 850 € HTVA',
+    bookingKicker: 'Produits digitaux',
+    bookingTitle: 'Sites & apps de réservation personnalisés',
+    bookingLede:
+      'Des sites et applications sur mesure pour que vos clients prennent rendez-vous facilement avec vous — sans nom de produit générique inventé, livrables précisés au devis.',
+    bookingMaintenance:
+      'Maintenance : 120–250 € HTVA / mois selon la formule (hébergement, correctifs, petites évolutions).',
+    bookingSectionNote: 'Business & Project Consulting ci-dessus · réservation digitale ci-dessous.',
+    bookingTeaserTitle: 'Sites & apps de réservation',
+    bookingTeaserLede:
+      'Essentiel 2 400 € · Business 5 900 € · Sur-mesure à partir de 12 000 € HTVA — pour une prise de rendez-vous claire avec votre clientèle.',
+    bookingSeeFull: 'Voir les formules réservation',
   },
   en: {
     langLabel: 'Language',
@@ -48,11 +59,11 @@ export const UI = {
     consultingKicker: 'Consulting & Services',
     teaserTitle: 'Professional support',
     teaserLede:
-      'Diagnostic, operational support or an ongoing partnership — to structure your activity and clarify priorities.',
+      'Diagnostic, operational support or partnership — to structure your activity, and when needed design the site or app that makes booking with your customers easy.',
     seeFull: 'View Consulting & Services',
     fullTitle: 'Consulting & Services',
     fullLede:
-      'Support for freelancers, entrepreneurs, small businesses, non-profits and SMEs: organisation, budget follow-up and project development.',
+      'Support for freelancers, entrepreneurs, small businesses, non-profits and SMEs: organisation, budget follow-up, project development — and websites or apps so your customers can book appointments easily.',
     htvaNote:
       'All fees are stated in euros excluding VAT (HTVA). VAT is added at the applicable legal rate. Each engagement is confirmed with a quote detailing deliverables and terms.',
     consultationTitle: 'Professional consultation',
@@ -67,7 +78,7 @@ export const UI = {
     ],
     limitsTitle: 'Professional scope',
     limitsIntro:
-      'These services cover entrepreneurial project management, administrative organisation, budget follow-up and document preparation.',
+      'These services cover entrepreneurial project management, administrative organisation, budget follow-up, document preparation, and the published booking sites & apps offer (Essential / Business / Custom).',
     limits: [
       'No bookkeeping for third parties',
       'No accounting certification',
@@ -80,6 +91,17 @@ export const UI = {
     optionBp: 'Option — Support with business plan',
     optionBpPrice: '€1,250 excl. VAT',
     bpAlone: 'Business plan only: €850 excl. VAT',
+    bookingKicker: 'Digital products',
+    bookingTitle: 'Custom booking websites & apps',
+    bookingLede:
+      'Custom websites and apps so your customers can book appointments with you easily — no invented product brand; deliverables confirmed in the quote.',
+    bookingMaintenance:
+      'Maintenance: €120–250 excl. VAT / month depending on the plan (hosting, fixes, small updates).',
+    bookingSectionNote: 'Business & Project Consulting above · digital booking below.',
+    bookingTeaserTitle: 'Booking websites & apps',
+    bookingTeaserLede:
+      'Essential €2,400 · Business €5,900 · Custom from €12,000 excl. VAT — clear appointment booking for your customers.',
+    bookingSeeFull: 'View booking plans',
   },
   nl: {
     langLabel: 'Taal',
@@ -87,11 +109,11 @@ export const UI = {
     consultingKicker: 'Consulting & Services',
     teaserTitle: 'Professionele begeleiding',
     teaserLede:
-      'Diagnose, operationele begeleiding of een doorlopend partnerschap — om uw activiteit te structureren en prioriteiten te verhelderen.',
+      'Diagnose, operationele begeleiding of partnerschap — om uw activiteit te structureren, en indien nodig de site of app te ontwerpen die afspraken met uw klanten eenvoudig maakt.',
     seeFull: 'Bekijk Consulting & Services',
     fullTitle: 'Consulting & Services',
     fullLede:
-      'Begeleiding van zelfstandigen, ondernemers, kleine bedrijven, vzw’s en kmo’s: organisatie, budgetopvolging en projectontwikkeling.',
+      'Begeleiding van zelfstandigen, ondernemers, kleine bedrijven, vzw’s en kmo’s: organisatie, budgetopvolging, projectontwikkeling — en websites of apps zodat uw klanten vlot een afspraak kunnen maken.',
     htvaNote:
       'Alle tarieven zijn in euro exclusief btw (HTVA). De btw wordt toegevoegd tegen het wettelijke tarief. Elke opdracht krijgt een offerte met deliverables en modaliteiten.',
     consultationTitle: 'Professionele consultatie',
@@ -106,7 +128,7 @@ export const UI = {
     ],
     limitsTitle: 'Professioneel kader',
     limitsIntro:
-      'Deze diensten betreffen entrepreneurieel projectmanagement, administratieve organisatie, budgetopvolging en documentvoorbereiding.',
+      'Deze diensten betreffen entrepreneurieel projectmanagement, administratieve organisatie, budgetopvolging, documentvoorbereiding, en het gepubliceerde aanbod reservatie-sites & apps (Essentieel / Business / Op maat).',
     limits: [
       'Geen boekhouding voor derden',
       'Geen boekhoudkundige certificering',
@@ -119,8 +141,182 @@ export const UI = {
     optionBp: 'Optie — Begeleiding met businessplan',
     optionBpPrice: '1 250 € excl. btw',
     bpAlone: 'Enkel businessplan: 850 € excl. btw',
+    bookingKicker: 'Digitale producten',
+    bookingTitle: 'Gepersonaliseerde reservatie-sites & apps',
+    bookingLede:
+      'Sites en apps op maat zodat uw klanten vlot een afspraak met u kunnen maken — zonder verzonnen productnaam; deliverables in de offerte.',
+    bookingMaintenance:
+      'Onderhoud: 120–250 € excl. btw / maand volgens formule (hosting, fixes, kleine evoluties).',
+    bookingSectionNote: 'Business & Project Consulting hierboven · digitale reservatie hieronder.',
+    bookingTeaserTitle: 'Reservatie-sites & apps',
+    bookingTeaserLede:
+      'Essentieel 2 400 € · Business 5 900 € · Op maat vanaf 12 000 € excl. btw — duidelijke afspraakflow voor uw klanten.',
+    bookingSeeFull: 'Bekijk reservatieformules',
   },
 }
+
+/** Published booking-product tiers (HTVA). Competitive but sustainable — user-approved. */
+export const BOOKING_TIERS = {
+  fr: [
+    {
+      id: 'essentiel',
+      num: '01',
+      name: 'Essentiel',
+      cadence: 'Vitrine + RDV',
+      price: '2 400 € HTVA',
+      featured: false,
+      intro: 'Une présence claire en ligne avec prise de rendez-vous simple — un agenda.',
+      bullets: [
+        'Site vitrine adapté à votre activité',
+        'Prise de rendez-vous simple',
+        '1 agenda',
+        'Design personnalisé (sans template générique imposé)',
+        'Mise en ligne et formation courte',
+      ],
+      cta: 'Demander Essentiel',
+    },
+    {
+      id: 'business',
+      num: '02',
+      name: 'Business',
+      cadence: 'Équipe & ops',
+      price: '5 900 € HTVA',
+      featured: true,
+      intro: 'Multi-services, équipe et administration — pour une prise de RDV au quotidien.',
+      bullets: [
+        'Multi-services / prestations',
+        'Gestion du staff',
+        'Rappels e-mail',
+        'Espace admin',
+        'Agenda(s) opérationnels',
+      ],
+      cta: 'Demander Business',
+    },
+    {
+      id: 'sur-mesure',
+      num: '03',
+      name: 'Sur-mesure',
+      cadence: 'Échelle & intégrations',
+      price: 'À partir de 12 000 € HTVA',
+      featured: false,
+      intro: 'Multi-sites, paiements et intégrations CRM/API — selon le périmètre validé.',
+      bullets: [
+        'Multi-sites ou parcours avancés',
+        'Paiements en ligne',
+        'Intégrations CRM / API',
+        'Workflows métier spécifiques',
+        'Cadrage et livraison par phases',
+      ],
+      cta: 'Discuter du sur-mesure',
+    },
+  ],
+  en: [
+    {
+      id: 'essentiel',
+      num: '01',
+      name: 'Essential',
+      cadence: 'Showcase + booking',
+      price: '€2,400 excl. VAT',
+      featured: false,
+      intro: 'A clear online presence with simple appointment booking — one calendar.',
+      bullets: [
+        'Showcase site tailored to your activity',
+        'Simple appointment booking',
+        '1 calendar',
+        'Custom design (no forced generic template)',
+        'Go-live and short handoff',
+      ],
+      cta: 'Request Essential',
+    },
+    {
+      id: 'business',
+      num: '02',
+      name: 'Business',
+      cadence: 'Team & ops',
+      price: '€5,900 excl. VAT',
+      featured: true,
+      intro: 'Multi-services, staff and admin — for day-to-day booking.',
+      bullets: [
+        'Multi-services / offerings',
+        'Staff management',
+        'Email reminders',
+        'Admin space',
+        'Operational calendar(s)',
+      ],
+      cta: 'Request Business',
+    },
+    {
+      id: 'sur-mesure',
+      num: '03',
+      name: 'Custom',
+      cadence: 'Scale & integrations',
+      price: 'From €12,000 excl. VAT',
+      featured: false,
+      intro: 'Multi-sites, payments and CRM/API integrations — scoped in the quote.',
+      bullets: [
+        'Multi-sites or advanced flows',
+        'Online payments',
+        'CRM / API integrations',
+        'Specific business workflows',
+        'Phased scoping and delivery',
+      ],
+      cta: 'Discuss a custom build',
+    },
+  ],
+  nl: [
+    {
+      id: 'essentiel',
+      num: '01',
+      name: 'Essentieel',
+      cadence: 'Vitrine + afspraak',
+      price: '2 400 € excl. btw',
+      featured: false,
+      intro: 'Een duidelijke online aanwezigheid met eenvoudige afspraakboeking — één agenda.',
+      bullets: [
+        'Vitrinesite afgestemd op uw activiteit',
+        'Eenvoudige afspraakboeking',
+        '1 agenda',
+        'Gepersonaliseerd design (geen opgelegd generiek template)',
+        'Livegang en korte overdracht',
+      ],
+      cta: 'Essentieel aanvragen',
+    },
+    {
+      id: 'business',
+      num: '02',
+      name: 'Business',
+      cadence: 'Team & ops',
+      price: '5 900 € excl. btw',
+      featured: true,
+      intro: 'Multi-diensten, team en beheer — voor dagelijkse afspraken.',
+      bullets: [
+        'Multi-diensten / aanbod',
+        'Staffbeheer',
+        'E-mailherinneringen',
+        'Adminruimte',
+        'Operationele agenda(’s)',
+      ],
+      cta: 'Business aanvragen',
+    },
+    {
+      id: 'sur-mesure',
+      num: '03',
+      name: 'Op maat',
+      cadence: 'Schaal & integraties',
+      price: 'Vanaf 12 000 € excl. btw',
+      featured: false,
+      intro: 'Multi-sites, betalingen en CRM/API-integraties — afgebakend in de offerte.',
+      bullets: [
+        'Multi-sites of geavanceerde flows',
+        'Online betalingen',
+        'CRM / API-integraties',
+        'Specifieke businessworkflows',
+        'Fasering en oplevering',
+      ],
+      cta: 'Op maat bespreken',
+    },
+  ],
+} as const;
 
 export const TIERS = {
   fr: [
@@ -151,7 +347,7 @@ export const TIERS = {
       price: 'À partir de 650 € HTVA',
       featured: true,
       intro:
-        'Un accompagnement opérationnel pour structurer votre activité, améliorer votre organisation et mieux suivre vos ressources.',
+        'Un accompagnement opérationnel pour structurer votre activité, améliorer votre organisation, mieux suivre vos ressources — et, si besoin, avancer sur un site ou une app de prise de rendez-vous.',
       bullets: [
         'Organisation administrative',
         'Tableaux de suivi',
@@ -159,6 +355,7 @@ export const TIERS = {
         'Suivi budgétaire et prévisionnel',
         'Préparation de documents pour le comptable',
         'Accompagnement opérationnel',
+        'Cadrage site / app (prise de rendez-vous) selon devis',
       ],
       option: {
         titleKey: 'optionBp',
@@ -226,7 +423,7 @@ export const TIERS = {
       price: 'From €650 excl. VAT',
       featured: true,
       intro:
-        'Operational support to structure your activity, improve organisation and track resources more effectively.',
+        'Operational support to structure your activity, improve organisation, track resources — and, when needed, move a booking website or app forward.',
       bullets: [
         'Administrative organisation',
         'Tracking spreadsheets',
@@ -234,6 +431,7 @@ export const TIERS = {
         'Budget and forecast follow-up',
         'Document preparation for your accountant',
         'Operational support',
+        'Site / app framing (appointment booking) as quoted',
       ],
       option: {
         titleKey: 'optionBp',
@@ -301,7 +499,7 @@ export const TIERS = {
       price: 'Vanaf 650 € excl. btw',
       featured: true,
       intro:
-        'Operationele begeleiding om uw activiteit te structureren, organisatie te verbeteren en middelen beter op te volgen.',
+        'Operationele begeleiding om uw activiteit te structureren, organisatie te verbeteren, middelen op te volgen — en indien nodig een site of app voor afspraken vooruit te helpen.',
       bullets: [
         'Administratieve organisatie',
         'Opvolgingstabellen',
@@ -309,6 +507,7 @@ export const TIERS = {
         'Budget- en prognose-opvolging',
         'Documentvoorbereiding voor de boekhouder',
         'Operationele begeleiding',
+        'Kadering site / app (afspraken) volgens offerte',
       ],
       option: {
         titleKey: 'optionBp',

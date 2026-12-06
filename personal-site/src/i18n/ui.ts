@@ -12,7 +12,12 @@ export const ui = {
     tagline: 'Entrepreneur · Consultant · Développeur de projets',
     taglineLines: ['Entrepreneur · Consultant ·', 'Développeur de projets'],
     heroLede:
-      'Accompagner la structuration, le financement et l’innovation — de l’idée à l’exécution.',
+      'Structuration, financement et innovation — et sites ou apps pour que vos clients prennent rendez-vous facilement avec leur clientèle.',
+    homeBuildTitle: 'Ce que je construis',
+    homeBuildLede:
+      'Au-delà du conseil, je construis des sites & apps de réservation personnalisés pour mes clients — Essentiel, Business ou Sur-mesure — pour que leur clientèle prenne rendez-vous facilement.',
+    activitiesLede:
+      'Cinq axes — dont sites & apps de réservation personnalisés, consulting et culture.',
     scrollHint: 'Défiler',
     ctaDiscuss: 'Discuter d’un projet',
     ctaProjects: 'Voir les projets',
@@ -54,13 +59,13 @@ export const ui = {
     },
     contact: {
       title: 'Contact',
-      lede: 'Pour un projet, un conseil ou un accompagnement — écrivez-moi.',
+      lede: 'Pour un conseil, un projet, un site ou une app (prise de rendez-vous) — écrivez-moi.',
       name: 'Nom',
       email: 'Email',
       subject: 'Objet',
       subjects: {
         consulting: 'Consulting',
-        project: 'Projet',
+        project: 'Projet / produit digital',
         press: 'Presse',
         other: 'Autre',
       },
@@ -76,7 +81,7 @@ export const ui = {
     seo: {
       siteName: 'Jordy Lassman',
       defaultDescription:
-        'Entrepreneur, consultant et développeur de projets — structuration, finance et innovation.',
+        'Entrepreneur, consultant and project developer — structure, finance, and websites or apps that make client appointment booking easier.',
     },
   },
   en: {
@@ -84,7 +89,12 @@ export const ui = {
     tagline: 'Entrepreneur · Consultant · Project developer',
     taglineLines: ['Entrepreneur · Consultant ·', 'Project developer'],
     heroLede:
-      'Supporting structure, financing and innovation — from idea to execution.',
+      'Structure, financing and innovation — plus websites or apps so your clients can book appointments with their customers easily.',
+    homeBuildTitle: 'What I build',
+    homeBuildLede:
+      'Beyond advisory work, I build custom booking websites & apps for my clients — Essential, Business or Custom — so their customers can book appointments easily.',
+    activitiesLede:
+      'Five areas — including custom booking sites & apps, consulting and culture.',
     scrollHint: 'Scroll',
     ctaDiscuss: 'Discuss a project',
     ctaProjects: 'View projects',
@@ -126,13 +136,13 @@ export const ui = {
     },
     contact: {
       title: 'Contact',
-      lede: 'For a project, advice or support — get in touch.',
+      lede: 'For advice, a project, or a site/app (appointment booking) — get in touch.',
       name: 'Name',
       email: 'Email',
       subject: 'Subject',
       subjects: {
         consulting: 'Consulting',
-        project: 'Project',
+        project: 'Project / digital product',
         press: 'Press',
         other: 'Other',
       },
@@ -148,7 +158,7 @@ export const ui = {
     seo: {
       siteName: 'Jordy Lassman',
       defaultDescription:
-        'Entrepreneur, consultant and project developer — structure, finance and innovation.',
+        'Entrepreneur, consultant and project developer — structure, finance, and websites or apps that make client appointment booking easier.',
     },
   },
   nl: {
@@ -156,7 +166,12 @@ export const ui = {
     tagline: 'Entrepreneur · Consultant · Projectontwikkelaar',
     taglineLines: ['Entrepreneur · Consultant ·', 'Projectontwikkelaar'],
     heroLede:
-      'Structurering, financiering en innovatie begeleiden — van idee tot uitvoering.',
+      'Structurering, financiering en innovatie — plus sites of apps zodat uw cliënten vlot afspraken kunnen maken met hun klanten.',
+    homeBuildTitle: 'Wat ik bouw',
+    homeBuildLede:
+      'Naast advies bouw ik gepersonaliseerde reservatie-sites & apps voor mijn cliënten — Essentieel, Business of Op maat — zodat hun klanten vlot een afspraak kunnen maken.',
+    activitiesLede:
+      'Vijf assen — waaronder gepersonaliseerde reservatie-sites & apps, consulting en cultuur.',
     scrollHint: 'Scrollen',
     ctaDiscuss: 'Een project bespreken',
     ctaProjects: 'Projecten bekijken',
@@ -198,13 +213,13 @@ export const ui = {
     },
     contact: {
       title: 'Contact',
-      lede: 'Voor een project, advies of begeleiding — schrijf me.',
+      lede: 'Voor advies, een project, of een site/app (afspraken) — schrijf me.',
       name: 'Naam',
       email: 'E-mail',
       subject: 'Onderwerp',
       subjects: {
         consulting: 'Consulting',
-        project: 'Project',
+        project: 'Project / digitaal product',
         press: 'Pers',
         other: 'Andere',
       },
@@ -220,7 +235,7 @@ export const ui = {
     seo: {
       siteName: 'Jordy Lassman',
       defaultDescription:
-        'Entrepreneur, consultant en projectontwikkelaar — structurering, finance en innovatie.',
+        'Entrepreneur, consultant en projectontwikkelaar — structurering, finance, en websites of apps die afspraken met klanten eenvoudiger maken.',
     },
   },
 } as const;

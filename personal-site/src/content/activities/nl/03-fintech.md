@@ -1,6 +1,6 @@
 ---
-title: Fintech & SaaS
+title: Reservatie-sites & apps · SaaS
 locale: nl
 order: 3
-summary: Ontwerp en sturing van digitale producten rond fiscaliteit, boekhouding en financiële stromen.
+summary: Gepubliceerd aanbod “Gepersonaliseerde reservatie-sites & apps” (Essentieel, Business, Op maat) — plus producten rond fiscaliteit / financiële stromen.
 ---

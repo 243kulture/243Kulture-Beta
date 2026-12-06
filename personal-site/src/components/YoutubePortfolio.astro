@@ -1,0 +1,77 @@
+---
+import YouTubeEmbed from './YouTubeEmbed';
+import YouTubeGallery from './YouTubeGallery';
+import type { Locale } from '../i18n/ui';
+import { youtubeCopy } from '../i18n/youtube';
+import {
+  youtubeCatalog,
+  getFeaturedVideo,
+  videoTitle,
+  thumbnailUrl,
+} from '../data/youtube';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = youtubeCopy(locale);
+const featured = getFeaturedVideo();
+const featuredThumb = featured ? thumbnailUrl(featured) : null;
+---
+
+<section class="section yt-portfolio" aria-labelledby="yt-portfolio-title">
+  <div class="container">
+    <div class="yt-portfolio__intro">
+      <div class="section-kicker">
+        <span class="kicker-line"></span>
+        <span>{copy.kicker}</span>
+      </div>
+      <div class="yt-portfolio__brand-row">
+        <img
+          class="project-logo project-logo--inline"
+          src="/media/logos/243kulture-logo.png"
+          alt="243Kulture"
+          width="160"
+          height="160"
+          decoding="async"
+        />
+        <div>
+          <h2 id="yt-portfolio-title" class="section-title">{copy.title}</h2>
+          <p class="page-lede">{copy.lede}</p>
+          <p class="yt-portfolio__founder">{copy.founder}</p>
+        </div>
+      </div>
+    </div>
+
+    {
+      featured && featuredThumb && (
+        <div class="yt-portfolio__featured">
+          <p class="yt-portfolio__featured-label">{copy.featuredLabel}</p>
+          <YouTubeEmbed
+            client:visible
+            videoId={featured.id}
+            title={videoTitle(featured, locale)}
+            thumbnail={featuredThumb}
+            playLabel={copy.play}
+            featured
+          />
+        </div>
+      )
+    }
+
+    <YouTubeGallery client:visible locale={locale} />
+
+    <p class="yt-portfolio__cta">
+      <a
+        class="btn btn-primary"
+        href={youtubeCatalog.channelUrl}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        {copy.channelCta}
+        <span aria-hidden="true"> · {youtubeCatalog.channelHandle}</span>
+      </a>
+    </p>
+  </div>
+</section>

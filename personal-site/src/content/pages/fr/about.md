@@ -4,7 +4,7 @@ locale: fr
 description: Parcours et positionnement de Jordy Lassman — entrepreneur, consultant et développeur de projets.
 ---
 
-Je travaille à la croisée de l’entrepreneuriat, de la gestion financière et des produits numériques — avec une attention particulière à la culture et à l’innovation digitale.
+Je travaille à la croisée de l’entrepreneuriat, de la gestion financière et des produits numériques — y compris des sites et applications qui aident mes clients à recevoir des rendez-vous de leur propre clientèle — avec une attention particulière à la culture et à l’innovation digitale.
 
 ## Bio
 
@@ -12,4 +12,4 @@ Le détail du parcours (formations, expériences, dates) sera rédigé par Jordy
 
 ## Domaines
 
-Entrepreneuriat & développement commercial · Gestion financière · Fintech & SaaS · Culture, médias & innovation digitale · Management & projets.
+Entrepreneuriat & développement commercial · Gestion financière · Produits numériques & SaaS · Culture, médias & innovation digitale · Management & projets.
