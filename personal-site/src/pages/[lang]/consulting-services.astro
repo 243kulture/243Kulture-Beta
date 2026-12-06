@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PricingGrid from '../../components/PricingGrid.astro';
-import { isLocale, t, type Locale } from '../../i18n/ui';
+import { isLocale, type Locale } from '../../i18n/ui';
 import { UI as pricingUi } from '../../i18n/pricing';
+import { photos } from '../../i18n/photos';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }, { params: { lang: 'nl' } }];
@@ -11,8 +12,8 @@ export function getStaticPaths() {
 const locale = Astro.params.lang as string;
 if (!isLocale(locale)) return Astro.redirect('/fr/');
 const lang = locale as Locale;
-const copy = t(lang);
 const pUi = pricingUi[lang];
+const band = photos.consultingBand;
 ---
 
 <BaseLayout
@@ -22,11 +23,21 @@ const pUi = pricingUi[lang];
   solidHeader
   pathAfterLocale="consulting-services"
 >
-  <header class="page-hero">
+  <header class="page-hero page-hero--with-band">
     <div class="container">
       <div class="section-kicker"><span class="kicker-line"></span><span>{pUi.consultingKicker}</span></div>
       <h1 class="section-title">{pUi.fullTitle}</h1>
       <p class="page-lede">{pUi.fullLede}</p>
+    </div>
+    <div class="portrait-band" aria-hidden="false">
+      <img
+        src={band.src}
+        alt={band.alt[lang]}
+        width="1600"
+        height="900"
+        decoding="async"
+        fetchpriority="high"
+      />
     </div>
   </header>
   <section class="section section-pricing" style="border-top:0">

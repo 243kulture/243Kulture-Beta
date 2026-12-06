@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { isLocale, t, localizedPath, type Locale } from '../../i18n/ui';
+import { photos } from '../../i18n/photos';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }, { params: { lang: 'nl' } }];
@@ -14,6 +15,7 @@ const copy = t(lang);
 const activities = (await getCollection('activity'))
   .filter((a) => a.data.locale === lang)
   .sort((a, b) => a.data.order - b.data.order);
+const portrait = photos.activitiesConsulting;
 
 const titles = {
   fr: 'Mes activités',
@@ -24,10 +26,22 @@ const titles = {
 
 <BaseLayout locale={lang} title={copy.nav.activities} solidHeader pathAfterLocale="mes-activites">
   <header class="page-hero">
-    <div class="container">
-      <div class="section-kicker"><span class="kicker-line"></span><span>{copy.nav.activities}</span></div>
-      <h1 class="section-title">{titles}</h1>
-      <p class="page-lede">{copy.activitiesLede}</p>
+    <div class="container portrait-split">
+      <div>
+        <div class="section-kicker"><span class="kicker-line"></span><span>{copy.nav.activities}</span></div>
+        <h1 class="section-title">{titles}</h1>
+        <p class="page-lede">{copy.activitiesLede}</p>
+      </div>
+      <figure class="portrait-figure">
+        <img
+          src={portrait.src}
+          alt={portrait.alt[lang]}
+          width="900"
+          height="1200"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </figure>
     </div>
   </header>
   <section class="section">

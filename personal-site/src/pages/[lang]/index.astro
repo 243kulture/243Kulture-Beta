@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PricingGrid from '../../components/PricingGrid.astro';
 import { isLocale, t, localizedPath, type Locale } from '../../i18n/ui';
 import { UI as pricingUi } from '../../i18n/pricing';
+import { photos } from '../../i18n/photos';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }, { params: { lang: 'nl' } }];
@@ -20,18 +21,24 @@ const activities = (await getCollection('activity'))
   .filter((a) => a.data.locale === lang)
   .sort((a, b) => a.data.order - b.data.order);
 const pUi = pricingUi[lang];
+const hero = photos.hero;
+const editorial = photos.editorial;
 ---
 
 <BaseLayout locale={lang} title={copy.nav.home} description={copy.seo.defaultDescription}>
-  <section class="home-hero">
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hero-gradient"></div>
+  <section class="home-hero home-hero--portrait">
+    <div class="hero-visual">
+      <img
+        class="hero-portrait"
+        src={hero.src}
+        alt={hero.alt[lang]}
+        width="1600"
+        height="2000"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="hero-gradient hero-gradient--photo"></div>
       <div class="hero-grain"></div>
-      <div class="hero-geometry">
-        <span class="geo geo-a"></span>
-        <span class="geo geo-b"></span>
-        <span class="geo geo-c"></span>
-      </div>
     </div>
     <div class="container hero-content">
       <p class="hero-brand">{copy.brand}</p>
@@ -53,11 +60,23 @@ const pUi = pricingUi[lang];
   </section>
 
   <section class="section">
-    <div class="container">
-      <div class="section-kicker reveal"><span class="kicker-line"></span><span>{copy.nav.about}</span></div>
-      <h2 class="section-title reveal">{copy.homeBuildTitle}</h2>
-      <p class="page-lede reveal">{copy.homeBuildLede}</p>
-      <a class="text-link reveal" href={localizedPath(lang, 'about')}>{copy.nav.about}</a>
+    <div class="container portrait-split">
+      <div>
+        <div class="section-kicker reveal"><span class="kicker-line"></span><span>{copy.nav.about}</span></div>
+        <h2 class="section-title reveal">{copy.homeBuildTitle}</h2>
+        <p class="page-lede reveal">{copy.homeBuildLede}</p>
+        <a class="text-link reveal" href={localizedPath(lang, 'about')}>{copy.nav.about}</a>
+      </div>
+      <figure class="portrait-figure reveal">
+        <img
+          src={editorial.src}
+          alt={editorial.alt[lang]}
+          width="900"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 

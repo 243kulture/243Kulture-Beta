@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { isLocale, t, type Locale } from '../../i18n/ui';
+import { photos } from '../../i18n/photos';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }, { params: { lang: 'nl' } }];
@@ -15,6 +16,8 @@ const pages = await getCollection('page');
 const about = pages.find((p) => p.data.locale === lang && p.id.includes('about'));
 if (!about) return Astro.redirect(`/${lang}/`);
 const { Content } = await render(about);
+const primary = photos.aboutPrimary;
+const work = photos.aboutWork;
 ---
 
 <BaseLayout
@@ -25,16 +28,40 @@ const { Content } = await render(about);
   pathAfterLocale="a-propos"
 >
   <header class="page-hero">
-    <div class="container">
-      <div class="section-kicker"><span class="kicker-line"></span><span>{copy.nav.about}</span></div>
-      <h1 class="section-title">{about.data.title}</h1>
-      <p class="page-lede">{about.data.description}</p>
+    <div class="container portrait-split portrait-split--about">
+      <div>
+        <div class="section-kicker"><span class="kicker-line"></span><span>{copy.nav.about}</span></div>
+        <h1 class="section-title">{about.data.title}</h1>
+        <p class="page-lede">{about.data.description}</p>
+      </div>
+      <figure class="portrait-figure portrait-figure--authority">
+        <img
+          src={primary.src}
+          alt={primary.alt[lang]}
+          width="900"
+          height="1200"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </figure>
     </div>
   </header>
   <section class="section">
-    <div class="container prose">
-      <Content />
-      <p class="content-gap">{copy.contentGap} — LinkedIn / PDF / photo</p>
+    <div class="container about-body">
+      <div class="prose">
+        <Content />
+        <p class="content-gap">{copy.contentGap} — LinkedIn / PDF</p>
+      </div>
+      <figure class="portrait-figure portrait-figure--work">
+        <img
+          src={work.src}
+          alt={work.alt[lang]}
+          width="900"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 </BaseLayout>
