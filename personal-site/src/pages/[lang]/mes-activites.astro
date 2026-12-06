@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { isLocale, t, localizedPath, type Locale } from '../../i18n/ui';
+import { photos } from '../../i18n/photos';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }, { params: { lang: 'nl' } }];
+}
+
+const locale = Astro.params.lang as string;
+if (!isLocale(locale)) return Astro.redirect('/fr/');
+const lang = locale as Locale;
+const copy = t(lang);
+const activities = (await getCollection('activity'))
+  .filter((a) => a.data.locale === lang)
+  .sort((a, b) => a.data.order - b.data.order);
+const portrait = photos.activitiesConsulting;
+
+const titles = {
+  fr: 'Mes activités',
+  en: 'Activities',
+  nl: 'Activiteiten',
+}[lang];
+---
+
+<BaseLayout locale={lang} title={copy.nav.activities} solidHeader pathAfterLocale="mes-activites">
+  <header class="page-hero">
+    <div class="container portrait-split">
+      <div>
+        <div class="section-kicker"><span class="kicker-line"></span><span>{copy.nav.activities}</span></div>
+        <h1 class="section-title">{titles}</h1>
+        <p class="page-lede">{copy.activitiesLede}</p>
+      </div>
+      <figure class="portrait-figure">
+        <img
+          src={portrait.src}
+          alt={portrait.alt[lang]}
+          width="900"
+          height="1200"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <ol class="domain-list">
+        {
+          activities.map((activity) => (
+            <li class="domain-row">
+              <span class="domain-num">{String(activity.data.order).padStart(2, '0')}</span>
+              <div>
+                <h2 style="margin:0 0 0.35rem;font-family:var(--font-display);font-size:1.35rem">{activity.data.title}</h2>
+                <p style="margin:0">{activity.data.summary}</p>
+                {activity.data.order === 4 && (
+                  <div class="activity-243">
+                    <img
+                      class="project-logo project-logo--activity"
+                      src="/media/logos/243kulture-logo.png"
+                      alt=""
+                      width="56"
+                      height="56"
+                      decoding="async"
+                    />
+                    <a class="text-link" href={`${localizedPath(lang, 'projects')}243kulture/`}>
+                      243Kulture
+                    </a>
+                  </div>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

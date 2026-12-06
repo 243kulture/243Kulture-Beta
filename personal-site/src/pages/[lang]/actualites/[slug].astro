@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { isLocale, t, localizedPath, type Locale } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('post');
+  return posts
+    .filter((p) => !p.data.draft)
+    .map((post) => {
+      const slug = post.id.split('/').pop()?.replace(/\.(md|mdx)$/, '') || post.id;
+      return {
+        params: { lang: post.data.locale, slug },
+        props: { post },
+      };
+    });
+}
+
+const locale = Astro.params.lang as string;
+if (!isLocale(locale)) return Astro.redirect('/fr/');
+const lang = locale as Locale;
+const copy = t(lang);
+const { post } = Astro.props;
+const { Content } = await render(post);
+const slug = Astro.params.slug;
+---
+
+<BaseLayout
+  locale={lang}
+  title={post.data.title}
+  description={post.data.excerpt}
+  solidHeader
+  pathAfterLocale={`actualites/${slug}`}
+>
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-kicker"><span class="kicker-line"></span><span>{copy.nav.news}</span></div>
+      <h1 class="section-title">{post.data.title}</h1>
+      <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString(lang)}</time>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container prose">
+      <Content />
+      <a class="text-link" href={localizedPath(lang, 'news')}>{copy.nav.news}</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,98 @@
+---
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { type Locale, t, locales } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  solidHeader?: boolean;
+  pathAfterLocale?: string;
+}
+
+const {
+  locale,
+  title,
+  description,
+  solidHeader = false,
+  pathAfterLocale = '',
+} = Astro.props;
+
+const copy = t(locale);
+const pageTitle = `${title} · ${copy.seo.siteName}`;
+const desc = description || copy.seo.defaultDescription;
+const canonicalPath = pathAfterLocale
+  ? `/${locale}/${pathAfterLocale}/`.replace(/\/+/g, '/').replace(':/', '://')
+  : `/${locale}/`;
+const site = Astro.site?.toString().replace(/\/$/, '') || '';
+const canonical = site ? `${site}${canonicalPath}` : canonicalPath;
+
+const alternate = locales.map((l) => ({
+  locale: l,
+  href: pathAfterLocale ? `/${l}/${pathAfterLocale}/` : `/${l}/`,
+}));
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {
+      alternate.map((alt) => (
+        <link rel="alternate" hreflang={alt.locale} href={site ? `${site}${alt.href}` : alt.href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={site ? `${site}/fr/` : '/fr/'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip</a>
+    <Header locale={locale} solid={solidHeader} currentPath={Astro.url.pathname} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <script>
+      const header = document.querySelector('[data-site-header]');
+      if (header && !header.classList.contains('is-solid')) {
+        const onScroll = () => {
+          header.classList.toggle('is-scrolled', window.scrollY > window.innerHeight * 0.55);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+      document.querySelectorAll('.reveal').forEach((node) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          node.classList.add('is-visible');
+          return;
+        }
+        const obs = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              node.classList.add('is-visible');
+              obs.disconnect();
+            }
+          },
+          { threshold: 0.12 },
+        );
+        obs.observe(node);
+      });
+    </script>
+  </body>
+</html>

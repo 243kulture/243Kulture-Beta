@@ -1,0 +1,49 @@
+---
+import { type Locale } from '../i18n/ui';
+import { culturalPm } from '../i18n/culturalPm';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pm = culturalPm[locale];
+---
+
+<section class="section" style="padding-top:2rem">
+  <h2 class="section-title" style="font-size:1.75rem">{pm.title}</h2>
+  <p class="page-lede">{pm.intro}</p>
+  <p class="htva-banner">{pm.htva}</p>
+
+  <h3 class="policy-title">{pm.aLaCarteTitle}</h3>
+  <ul class="rate-list">
+    {pm.aLaCarte.map((row) => (
+      <li>
+        <span>{row.label}</span>
+        <strong>{row.price}</strong>
+      </li>
+    ))}
+  </ul>
+
+  <h3 class="policy-title" style="margin-top:2rem">{pm.forfaitsTitle}</h3>
+  <div class="forfait-simple">
+    {pm.forfaits.map((f) => (
+      <article>
+        <h4>{f.name}</h4>
+        <p class="pricing-amount" style="margin:0">{f.price}</p>
+        <p class="pricing-note" style="margin:0.25rem 0 0">{f.blurb}</p>
+      </article>
+    ))}
+  </div>
+
+  <h3 class="policy-title">{pm.mensuelTitle}</h3>
+  <ul class="rate-list">
+    {pm.mensuel.map((row) => (
+      <li>
+        <span>{row.label}</span>
+        <strong>{row.price}</strong>
+      </li>
+    ))}
+  </ul>
+  <p class="pricing-note">{pm.note}</p>
+</section>

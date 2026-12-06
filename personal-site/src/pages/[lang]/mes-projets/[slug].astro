@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CulturalPmBlock from '../../../components/CulturalPmBlock.astro';
+import YoutubePortfolio from '../../../components/YoutubePortfolio.astro';
+import { isLocale, t, localizedPath, type Locale } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('project');
+  return projects.map((project) => ({
+    params: { lang: project.data.locale, slug: project.data.projectSlug },
+    props: { project },
+  }));
+}
+
+const locale = Astro.params.lang as string;
+if (!isLocale(locale)) return Astro.redirect('/fr/');
+const lang = locale as Locale;
+const copy = t(lang);
+const { project } = Astro.props;
+const { Content } = await render(project);
+const is243 = project.data.projectSlug === '243kulture';
+---
+
+<BaseLayout
+  locale={lang}
+  title={project.data.title}
+  description={project.data.summary}
+  solidHeader
+  pathAfterLocale={`mes-projets/${project.data.projectSlug}`}
+>
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-kicker"><span class="kicker-line"></span><span>{copy.nav.projects}</span></div>
+      {
+        is243 ? (
+          <div class="project-hero-brand">
+            <img
+              class="project-logo"
+              src="/media/logos/243kulture-logo.png"
+              alt="243Kulture"
+              width="220"
+              height="220"
+              decoding="async"
+            />
+            <div>
+              <h1 class="section-title">{project.data.title}</h1>
+              <p class="project-status">{copy.status[project.data.status]}</p>
+              <p class="page-lede">{project.data.summary}</p>
+            </div>
+          </div>
+        ) : (
+          <>
+            <h1 class="section-title">{project.data.title}</h1>
+            <p class="project-status">{copy.status[project.data.status]}</p>
+            <p class="page-lede">{project.data.summary}</p>
+          </>
+        )
+      }
+    </div>
+  </header>
+  <section class="section">
+    <div class="container prose">
+      <Content />
+      {
+        project.data.externalUrl && (
+          <p>
+            <a class="text-link" href={project.data.externalUrl} rel="noopener noreferrer">
+              {project.data.externalUrl}
+            </a>
+          </p>
+        )
+      }
+      <p>
+        <a class="text-link" href={localizedPath(lang, 'projects')}>{copy.backProjects}</a>
+      </p>
+    </div>
+    {project.data.showCulturalPmTariffs && (
+      <div class="container">
+        <CulturalPmBlock locale={lang} />
+      </div>
+    )}
+  </section>
+  {is243 && <YoutubePortfolio locale={lang} />}
+</BaseLayout>

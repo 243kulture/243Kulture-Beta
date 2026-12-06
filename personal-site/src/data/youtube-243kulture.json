@@ -1,0 +1,146 @@
+{
+  "channelUrl": "https://www.youtube.com/@243Kulture",
+  "channelHandle": "@243Kulture",
+  "featuredId": "k9Q2IogmVQ8",
+  "categories": [
+    {
+      "id": "interviews",
+      "label": {
+        "fr": "Interviews",
+        "en": "Interviews",
+        "nl": "Interviews"
+      }
+    },
+    {
+      "id": "musique-congolaise",
+      "label": {
+        "fr": "Musique congolaise",
+        "en": "Congolese music",
+        "nl": "Congolese muziek"
+      }
+    },
+    {
+      "id": "histoire-culture",
+      "label": {
+        "fr": "Histoire et Culture",
+        "en": "History and Culture",
+        "nl": "Geschiedenis en Cultuur"
+      }
+    },
+    {
+      "id": "documentaires-chroniques",
+      "label": {
+        "fr": "Documentaires et Chroniques",
+        "en": "Documentaries and Chronicles",
+        "nl": "Documentaires en Kronieken"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "k9Q2IogmVQ8",
+      "title": "Zaïko Langa Langa: Le groupe le plus constant de la rumba congolaise",
+      "category": "histoire-culture",
+      "featured": true,
+      "placeholder": false,
+      "thumbnail": "https://i.ytimg.com/vi/k9Q2IogmVQ8/hqdefault.jpg",
+      "source": "oembed"
+    },
+    {
+      "id": "YXRPs1NRvQQ",
+      "title": "JB MPIANA : VOICI LE VRAI TOP 10 (PAS CELUI DES FANS SENSIBLES)",
+      "category": "documentaires-chroniques",
+      "featured": false,
+      "placeholder": false,
+      "thumbnail": "https://i.ytimg.com/vi/YXRPs1NRvQQ/hqdefault.jpg",
+      "source": "oembed"
+    },
+    {
+      "id": "j1HmBPn5r8U",
+      "title": "WERRASON - LA PLUS BELLE DES REUSSITES",
+      "category": "histoire-culture",
+      "featured": false,
+      "placeholder": false,
+      "thumbnail": "https://i.ytimg.com/vi/j1HmBPn5r8U/hqdefault.jpg",
+      "source": "oembed"
+    },
+    {
+      "id": "xbhbWx5BAJY",
+      "title": "WENGE MUSICA 4*4 TOUT TERRAIN",
+      "category": "histoire-culture",
+      "featured": false,
+      "placeholder": false,
+      "thumbnail": "https://i.ytimg.com/vi/xbhbWx5BAJY/hqdefault.jpg",
+      "source": "oembed"
+    },
+    {
+      "id": "vZhqOK3-ZTI",
+      "title": "JB MPIANA - CONCERT COMPLET ACCOR ARENA BERCY 2026",
+      "category": "musique-congolaise",
+      "featured": false,
+      "placeholder": false,
+      "thumbnail": "https://i.ytimg.com/vi/vZhqOK3-ZTI/hqdefault.jpg",
+      "source": "oembed"
+    },
+    {
+      "id": "QyL0NHW85f8",
+      "title": "KOFFI OLOMIDE - STADE ROI BAUDOUIN CONCERT COMPLET",
+      "category": "musique-congolaise",
+      "featured": false,
+      "placeholder": false,
+      "thumbnail": "https://i.ytimg.com/vi/QyL0NHW85f8/hqdefault.jpg",
+      "source": "oembed"
+    },
+    {
+      "id": "1FyNmH-dskE",
+      "title": "FALLY IPUPA - CONCERT COMPLET au Stade de France 3 Mai 2026",
+      "category": "musique-congolaise",
+      "featured": false,
+      "placeholder": false,
+      "thumbnail": "https://i.ytimg.com/vi/1FyNmH-dskE/hqdefault.jpg",
+      "source": "oembed"
+    },
+    {
+      "id": "PLACEHOLDER_INTERVIEW_01",
+      "title": {
+        "fr": "Interview — titre et ID YouTube à fournir",
+        "en": "Interview — title and YouTube ID to supply",
+        "nl": "Interview — titel en YouTube-ID te bezorgen"
+      },
+      "category": "interviews",
+      "featured": false,
+      "placeholder": true,
+      "thumbnail": null,
+      "needsIdFrom": "Diasiwa",
+      "note": "Replace PLACEHOLDER_INTERVIEW_01 with a real 11-char YouTube video id."
+    },
+    {
+      "id": "PLACEHOLDER_INTERVIEW_02",
+      "title": {
+        "fr": "Interview — titre et ID YouTube à fournir",
+        "en": "Interview — title and YouTube ID to supply",
+        "nl": "Interview — titel en YouTube-ID te bezorgen"
+      },
+      "category": "interviews",
+      "featured": false,
+      "placeholder": true,
+      "thumbnail": null,
+      "needsIdFrom": "Diasiwa",
+      "note": "Replace PLACEHOLDER_INTERVIEW_02 with a real 11-char YouTube video id."
+    },
+    {
+      "id": "PLACEHOLDER_DOC_01",
+      "title": {
+        "fr": "Documentaire / chronique — ID YouTube à fournir",
+        "en": "Documentary / chronicle — YouTube ID to supply",
+        "nl": "Documentaire / kroniek — YouTube-ID te bezorgen"
+      },
+      "category": "documentaires-chroniques",
+      "featured": false,
+      "placeholder": true,
+      "thumbnail": null,
+      "needsIdFrom": "Diasiwa",
+      "note": "Replace PLACEHOLDER_DOC_01 with a real 11-char YouTube video id."
+    }
+  ]
+}

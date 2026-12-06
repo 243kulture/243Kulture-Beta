@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PricingGrid from '../../components/PricingGrid.astro';
+import { isLocale, type Locale } from '../../i18n/ui';
+import { UI as pricingUi } from '../../i18n/pricing';
+import { photos } from '../../i18n/photos';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }, { params: { lang: 'nl' } }];
+}
+
+const locale = Astro.params.lang as string;
+if (!isLocale(locale)) return Astro.redirect('/fr/');
+const lang = locale as Locale;
+const pUi = pricingUi[lang];
+const band = photos.consultingBand;
+---
+
+<BaseLayout
+  locale={lang}
+  title={pUi.fullTitle}
+  description={pUi.fullLede}
+  solidHeader
+  pathAfterLocale="consulting-services"
+>
+  <header class="page-hero page-hero--with-band">
+    <div class="container">
+      <div class="section-kicker"><span class="kicker-line"></span><span>{pUi.consultingKicker}</span></div>
+      <h1 class="section-title">{pUi.fullTitle}</h1>
+      <p class="page-lede">{pUi.fullLede}</p>
+    </div>
+    <div class="portrait-band" aria-hidden="false">
+      <img
+        src={band.src}
+        alt={band.alt[lang]}
+        width="1600"
+        height="900"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+  </header>
+  <section class="section section-pricing" style="border-top:0">
+    <div class="container">
+      <PricingGrid locale={lang} />
+      <p class="pricing-note" style="margin-top:2rem">
+        {
+          lang === 'fr'
+            ? 'Les tarifs de project management culturel 243Kulture figurent sur la page projet 243Kulture — pas sur cette page.'
+            : lang === 'en'
+              ? '243Kulture cultural project-management fees are listed on the 243Kulture project page — not here.'
+              : 'Tarieven voor cultureel projectmanagement van 243Kulture staan op de projectpagina 243Kulture — niet hier.'
+        }
+      </p>
+    </div>
+  </section>
+</BaseLayout>
