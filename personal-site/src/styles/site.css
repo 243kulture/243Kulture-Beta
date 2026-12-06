@@ -909,10 +909,6 @@
   overflow: hidden;
 }
 
-.yt-embed__frame {
-  overflow: hidden;
-}
-
 .yt-embed__poster img,
 .yt-tile__poster img {
   width: 100%;
